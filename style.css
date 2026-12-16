@@ -1,0 +1,1832 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #070b1b;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7, 11, 27, 0.95);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #39c6ff;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #39c6ff;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+header button,
+.hero button,
+#registerForm button {
+    background: linear-gradient(135deg, #168cff, #8b5cf6);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(57,198,255,0.3);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    padding: 120px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 80% 30%, rgba(92,45,180,0.3), transparent 35%),
+        radial-gradient(circle at 20% 70%, rgba(0,140,255,0.2), transparent 35%),
+        #070b1b;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    max-width: 850px;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #39c6ff;
+}
+
+.hero p {
+    max-width: 650px;
+    color: #aab6cc;
+    line-height: 1.9;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero button {
+    margin-right: 12px;
+    margin-bottom: 12px;
+}
+
+.hero button:last-child {
+    background: transparent;
+    border: 1px solid #39c6ff;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 8%;
+}
+
+section h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+section > p {
+    text-align: center;
+    color: #aab6cc;
+    line-height: 1.8;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #111a35, #0b1024);
+    border: 1px solid rgba(57,198,255,0.15);
+    border-radius: 18px;
+    padding: 35px 25px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: #39c6ff;
+    box-shadow: 0 10px 35px rgba(0,140,255,0.12);
+}
+
+.feature-card h3 {
+    margin: 18px 0 12px;
+    color: #39c6ff;
+    font-size: 21px;
+}
+
+.feature-card p {
+    color: #aab6cc;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+#about {
+    background: #0b1125;
+}
+
+#about p {
+    max-width: 750px;
+    margin: auto;
+}
+
+/* REGISTRATION */
+
+#account {
+    background:
+        radial-gradient(circle at center, rgba(65,75,180,0.15), transparent 60%),
+        #070b1b;
+}
+
+#registerForm {
+    max-width: 450px;
+    margin: 35px auto 20px;
+    padding: 35px;
+    background: #111a35;
+    border: 1px solid rgba(57,198,255,0.2);
+    border-radius: 20px;
+}
+
+#registerForm input {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 15px 0;
+    background: #080e20;
+    border: 1px solid #293653;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+#registerForm input:focus {
+    border-color: #39c6ff;
+}
+
+#registerForm button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#account p {
+    text-align: center;
+    color: #aab6cc;
+}
+
+#account a {
+    color: #39c6ff;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050817;
+    padding: 35px 8%;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+footer h3 {
+    color: #39c6ff;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #8793aa;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 85px 6%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    section h2 {
+        font-size: 28px;
+    }
+
+    #registerForm {
+        padding: 25px;
+    }
+}
+/* LOGIN SECTION */
+
+#login {
+    background:
+        radial-gradient(circle at center, rgba(65,75,180,0.15), transparent 60%),
+        #070b1b;
+    text-align: center;
+}
+
+#login h2 {
+    color: #ffffff;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+#login > p {
+    color: #aab6cc;
+}
+
+#loginForm {
+    max-width: 450px;
+    margin: 35px auto;
+    padding: 35px;
+    background: #111a35;
+    border: 1px solid rgba(57,198,255,0.2);
+    border-radius: 20px;
+}
+
+#loginForm input {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 15px 0;
+    background: #080e20;
+    border: 1px solid #293653;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+#loginForm input:focus {
+    border-color: #39c6ff;
+}
+
+#loginForm button {
+    width: 100%;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #168cff, #8b5cf6);
+    color: white;
+    padding: 15px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+/* WORLDWISE PROFILE CARD */
+
+.profile-card {
+    max-width: 750px;
+    margin: 35px auto 50px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, #111a35, #19264a);
+    border: 1px solid rgba(57,198,255,0.3);
+    border-radius: 18px;
+    flex-wrap: wrap;
+}
+
+.profile-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #168cff;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.profile-card h3 {
+    color: #39c6ff;
+    margin-bottom: 8px;
+}
+
+.profile-card p {
+    color: #aab6cc;
+}
+
+.profile-card button {
+    margin-left: auto;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, #168cff, #8b5cf6);
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .profile-card button {
+        margin: 10px auto 0;
+    }
+}
+/* WORLDWISE AI ASSISTANT */
+
+#aiAssistant {
+    background:
+        radial-gradient(circle at center, rgba(65,75,180,0.15), transparent 60%),
+        #070b1b;
+    text-align: center;
+}
+
+#aiAssistant h2 {
+    color: #39c6ff;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.ai-chat-container {
+    max-width: 750px;
+    margin: 40px auto;
+    background: #111a35;
+    border: 1px solid rgba(57,198,255,0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.ai-chat-header {
+    padding: 22px;
+    background: #19264a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-chat-header h3 {
+    color: #39c6ff;
+}
+
+.ai-chat-header span {
+    color: #04cf00;
+    font-size: 13px;
+}
+
+#chatMessages {
+    min-height: 300px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.ai-message {
+    background: #19264a;
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    max-width: 85%;
+    line-height: 1.7;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #168cff, #7054df);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px 0 15px auto;
+    max-width: 85%;
+    line-height: 1.7;
+}
+
+#aiChatForm {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: #080e20;
+}
+
+#aiMessage {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #293653;
+    border-radius: 12px;
+    background: #111a35;
+    color: white;
+    outline: none;
+}
+
+#aiMessage:focus {
+    border-color: #39c6ff;
+}
+
+#aiChatForm button {
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #168cff, #8b5cf6);
+    color: white;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    #aiChatForm {
+        padding: 12px;
+    }
+
+    #aiChatForm button {
+        padding: 12px;
+    }
+
+    #aiAssistant h2 {
+        font-size: 30px;
+    }
+}
+/* WORLDWISE PREMIUM BIOLOGY QUIZ */
+
+#biologyQuiz {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+}
+
+#biologyQuiz h2 {
+    font-size: 32px;
+    color: #39c6ff;
+    margin-bottom: 12px;
+}
+
+#biologyQuiz > p {
+    color: #b9c7df;
+    margin-bottom: 25px;
+}
+
+#biologyQuiz .feature-card {
+    background: linear-gradient(145deg, #111b35, #0b1226);
+    border: 1px solid rgba(57, 198, 255, 0.25);
+    border-radius: 18px;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 650px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+#biologyQuiz .feature-card h3 {
+    color: #39c6ff;
+    font-size: 22px;
+}
+
+#biologyQuiz .feature-card p {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+#biologyQuiz .feature-card button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px solid #29466b;
+    border-radius: 12px;
+    background: #172642;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#biologyQuiz .feature-card button:hover {
+    background: #075985;
+    border-color: #39c6ff;
+    transform: translateY(-2px);
+}
+
+#quizScore {
+    background: linear-gradient(90deg, #075985, #5533a8);
+    color: white;
+    padding: 22px;
+    border-radius: 15px;
+    max-width: 350px;
+    margin: 30px auto;
+    font-size: 22px;
+}
+
+#biologyQuiz > button {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    #biologyQuiz h2 {
+        font-size: 24px;
+    }
+
+   #biologyQuiz .feature-card {
+    padding: 18px;
+    }
+}
+
+/* WORLDWISE PREMIUM BUTTON DESIGN */
+
+#educationCentre button,
+#biologyPage button,
+#biologyNotes button,
+#biologyLessons button,
+#biologyPractice button,
+#biologyQuiz > button,
+#aiAssistant > button,
+#dashboard button {
+
+    background: linear-gradient(135deg, #0879c9, #6738d4);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(57, 198, 255, 0.18);
+    transition: all 0.3s ease;
+}
+
+#educationCentre button:hover,
+#biologyPage button:hover,
+#biologyNotes button:hover,
+#biologyLessons button:hover,
+#biologyPractice button:hover,
+#biologyQuiz > button:hover,
+#aiAssistant > button:hover,
+#dashboard button:hover {
+
+    background: linear-gradient(135deg, #39c6ff, #8755ff);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(57, 198, 255, 0.35);
+}
+
+#educationCentre button:active,
+#biologyPage button:active,
+#biologyNotes button:active,
+#biologyLessons button:active,
+#biologyPractice button:active,
+#biologyQuiz button:active,
+#aiAssistant button:active,
+#dashboard button:active {
+
+    transform: scale(0.96);
+}
+/* WORLDWISE EDUCATION CENTRE DESIGN */
+
+#educationCentre {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 6%;
+}
+
+#educationCentre h2 {
+    font-size: 34px;
+    color: #39c6ff;
+    margin-bottom: 15px;
+}
+
+#educationCentre .features {
+    gap: 28px;
+}
+
+#educationCentre .feature-card {
+    background: linear-gradient(145deg, #142344, #0b1226);
+    border: 1px solid rgba(57, 198, 255, 0.25);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+#educationCentre .feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #39c6ff;
+    box-shadow: 0 12px 30px rgba(57, 198, 255, 0.15);
+}
+
+#educationCentre .feature-card h3 {
+    font-size: 21px;
+    color: #39c6ff;
+    margin-bottom: 15px;
+}
+
+#educationCentre .feature-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #bdc9dc;
+    margin-bottom: 20px;
+}
+/* WORLDWISE FLOATING GLITTER EFFECT */
+
+.quiz-glitter {
+    position: fixed;
+    bottom: -20px;
+    z-index: 99999;
+    pointer-events: none;
+    font-size: 22px;
+    animation: glitterFloat 3s ease-out forwards;
+}
+
+@keyframes glitterFloat {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+    }
+}
+/* WORLDWISE PREMIUM BUTTON DESIGN */
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00d4ff, #6c63ff);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(0, 212, 255, 0.25);
+    transition: all 0.3s ease;
+    margin: 8px 5px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.45);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+/* WORLDWISE BACK BUTTONS */
+
+button[onclick*="close"],
+button[onclick*="back"],
+button[onclick*="Dashboard"] {
+    background: linear-gradient(135deg, #172554, #334155);
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.12);
+}
+/* WORLDWISE SUBJECT BUTTONS */
+
+/* PREMIUM LEARNING CENTRE BUTTONS */
+
+.feature-card button {
+    width: 90%;
+    max-width: 260px;
+    padding: 15px 20px;
+    margin-top: 18px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #071b3a, #075985, #6c63ff);
+    border: 1px solid #00d4ff;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.feature-card button:hover {
+    background: linear-gradient(135deg, #6c63ff, #00d4ff);
+}
+/* WORLDWISE NAVIGATION SPACING */
+
+section > button {
+    margin: 15px 8px 20px;
+    min-width: 150px;
+}
+
+section h2 {
+    margin-bottom: 15px;
+}
+
+section > p {
+    margin-bottom: 20px;
+}
+/* LEARNING BUTTON HOVER EFFECT */
+
+.feature-card button:hover {
+    background: linear-gradient(120deg, #6c63ff, #00d4ff);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+    border-color: #ffffff;
+}
+
+.feature-card button:active {
+    transform: scale(0.96);
+}
+/* WORLDWISE LEARNING OPTIONS */
+
+#mathematicsPage .feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 15px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #071b3a, #102f50);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+/* MOBILE RESPONSIVE LEARNING BUTTONS */
+
+@media (max-width: 600px) {
+    .feature-card button {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    #mathematicsPage .feature-card {
+        padding: 20px 12px;
+        margin: 12px 0;
+    }
+}
+/* WORLDWISE MATHEMATICS PRACTICE DESIGN */
+
+#mathematicsPractice {
+    padding: 25px 15px;
+    background: #f4f7fc;
+    min-height: 100vh;
+}
+
+#mathPracticeTitle {
+    color: #071b3a;
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+#mathematicsPractice > p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+#mathPracticeContainer .feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+}
+
+#mathPracticeContainer h3 {
+    color: #075985;
+}
+
+#mathPracticeContainer p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+#mathPracticeAnswer {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    border: 2px solid #dce4ef;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#mathPracticeContainer button,
+#mathematicsPractice > button {
+    background: #075985;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 8px 5px;
+    font-size: 15px;
+}
+
+#mathPracticeFeedback {
+    font-weight: bold;
+    margin-top: 15px;
+}
+/* MATHEMATICS PRACTICE PROGRESS BAR */
+
+.math-progress {
+    width: 100%;
+    height: 10px;
+    background: #e0e7ef;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 25px;
+}
+
+.math-progress-bar {
+    height: 100%;
+    background: #04cf00;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+/* WORLDWISE MATHEMATICS RESULTS DASHBOARD */
+
+.math-results {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #ffffff, #eaf3ff);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(7, 27, 58, 0.12);
+    border-top: 6px solid #04cf00;
+}
+
+.math-results h2 {
+    color: #071b3a;
+    font-size: 25px;
+}
+
+.math-results h3 {
+    color: #075985;
+    margin: 18px 0;
+}
+
+.math-results p {
+    color: #444;
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.result-score {
+    width: 150px;
+    height: 150px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: #071b3a;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    border: 7px solid #04cf00;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.math-results button {
+    background: #075985;
+    color: white;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.math-results button:hover {
+    background: #04cf00;
+    color: #071b3a;
+}
+/* WORLDWISE PERFORMANCE BADGES */
+
+.performance-badge {
+    display: inline-block;
+    padding: 14px 25px;
+    margin: 20px auto;
+    border-radius: 30px;
+    background: #071b3a;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+/* WORLDWISE LEADERBOARD DESIGN */
+
+#mathLeaderboard {
+    min-height: 100vh;
+    padding: 25px 15px;
+    background: #f4f7fc;
+    text-align: center;
+}
+
+#mathLeaderboard h2 {
+    color: #071b3a;
+    font-size: 25px;
+}
+
+#mathLeaderboard > p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+#mathLeaderboardContainer {
+    max-width: 650px;
+    margin: auto;
+}
+
+#mathLeaderboardContainer .feature-card {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    border-left: 5px solid #04cf00;
+    text-align: left;
+}
+
+#mathLeaderboardContainer h3 {
+    color: #075985;
+}
+
+#mathLeaderboardContainer p {
+    color: #444;
+    font-size: 16px;
+}
+
+#mathLeaderboard button {
+    background: #075985;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    margin: 15px;
+    font-size: 16px;
+}
+/* MATHEMATICS LEADERBOARD FILTERS */
+
+.leaderboard-filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px auto;
+}
+
+.leaderboard-filters button {
+    background: #071b3a;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.leaderboard-filters button:hover {
+    background: #04cf00;
+    color: #071b3a;
+}
+/* WORLDWISE MATHEMATICS PERFORMANCE DASHBOARD */
+
+#mathPerformanceDashboard {
+    min-height: 100vh;
+    padding: 25px 15px;
+    background: #f4f7fc;
+    text-align: center;
+}
+
+#mathPerformanceDashboard h2 {
+    color: #071b3a;
+    margin-bottom: 25px;
+}
+
+#mathPerformanceContainer {
+    max-width: 650px;
+    margin: auto;
+}
+
+#mathPerformanceContainer .feature-card {
+    background: white;
+    padding: 25px;
+    margin: 18px auto;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    border-top: 5px solid #04cf00;
+}
+
+#mathPerformanceContainer h3 {
+    color: #075985;
+}
+
+#mathPerformanceContainer h2 {
+    color: #071b3a;
+    font-size: 32px;
+}
+
+#mathPerformanceDashboard > button {
+    background: #075985;
+    color: white;/* WORLDWISE CERTIFICATE DESIGN */
+
+#mathCertificate {
+    min-height: 100vh;
+    padding: 25px 12px;
+    background: #f4f7fc;
+    text-align: center;
+}
+
+.certificate {
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 45px 20px;
+    background: white;
+    border: 8px double #d4af37;
+    outline: 3px solid #071b3a;
+    outline-offset: -15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.certificate h1 {
+    color: #071b3a;
+    font-size: 32px;
+}
+
+.certificate h2 {
+    color: #b8860b;
+    margin: 25px 0;
+}
+
+.certificate p {
+    color: #444;
+    font-size: 17px;
+    margin: 18px 0;
+}
+
+.certificate button {
+    background: #075985;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    margin: 10px;
+}
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    margin: 20px;
+}
+/* WORLDWISE CERTIFICATE PRINT LAYOUT */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #mathCertificate,
+    #mathCertificate * {
+        visibility: visible;
+    }
+
+    #mathCertificate {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        background: white;
+    }
+
+    .certificate {
+        box-shadow: none;
+        margin: 0 auto;
+        width: 95%;
+        border: 8px double #d4af37;
+    }
+
+    .certificate button {
+        display: none;
+    }
+
+}
+/* WORLDWISE FULL-SCREEN DEPARTMENT PAGES */
+
+#departmentSubjects {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 20px;
+    background: #071b3a;
+    position: relative;
+}
+
+#departmentSubjects h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+#departmentSubjects > p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#departmentSubjectsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+#departmentSubjects .feature-card {
+    border-radius: 15px;
+    padding: 20px;
+}
+
+#departmentSubjects > button {
+    margin-bottom: 25px;
+}
+/* FULL-PAGE DEPARTMENT SCREEN */
+
+#departmentSubjects {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 9999;
+    background: #071b3a;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+/* FULL-PAGE EDUCATION CENTRE */
+
+#educationCentre {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 9998;
+    background: #071b3a;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+/* FULL-PAGE GENERAL SUBJECT CLASS SELECTION */
+
+#generalClassSelection,
+#generalSubjectLearning,
+#generalSubjectContent {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 9997;
+    background: #071b3a;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+/* FULL-PAGE MATHEMATICS CLASS SELECTION */
+
+#mathClassSelection {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 9997;
+    background: #071b3a;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+/* FULL-PAGE BIOLOGY CENTRE */
+
+#biologyPage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 9997;
+    background: #071b3a;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+/* FULL-PAGE BIOLOGY LEARNING SECTIONS */
+
+#biologyNotes,
+#biologyLessons,
+#biologyPractice,
+#biologyQuiz {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    z-index: 9996;
+    background: #071b3a;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+/* =================================
+   WORLDWISE PREMIUM PHOTO SECTION
+================================= */
+
+.student-photo-section {
+    width: 100%;
+    max-width: 480px;
+    margin: 25px auto;
+    padding: 25px 20px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #101d3c,
+        #071329
+    );
+
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: 24px;
+
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+.student-photo-section h3 {
+    color: #00d4ff;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.student-photo-section > p {
+    color: #b8c7df;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* PHOTO FRAME */
+
+.student-camera-frame {
+    position: relative;
+
+    width: 100%;
+    max-width: 280px;
+
+    aspect-ratio: 4 / 5;
+    height: auto;
+
+    margin: 25px auto;
+
+    overflow: hidden;
+
+    background: #020817;
+
+    border: 3px solid #00bfff;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 20px rgba(0, 191, 255, 0.2);
+}
+
+/* CAMERA AND PHOTO */
+
+#studentCamera,
+#studentPhotoPreview {
+    position: absolute;
+    inset: 0;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* PLACEHOLDER */
+
+#cameraPlaceholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+}
+
+#cameraPlaceholder span {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+#cameraPlaceholder p {
+    color: #b8c7df;
+    font-size: 14px;
+}
+
+/* HIDDEN CANVAS */
+
+#studentCanvas {
+    display: none !important;
+}
+
+/* BUTTONS */
+
+.student-camera-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    width: 100%;
+    margin-top: 20px;
+}
+
+.student-camera-buttons button {
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 35px;
+
+    background: linear-gradient(
+        100deg,
+        #1685ff,
+        #7950f2
+    );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(40, 100, 255, 0.25);
+
+    transition: 0.3s;
+}
+
+.student-camera-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(40, 100, 255, 0.4);
+}
+
+.student-photo-section small {
+    display: block;
+    margin-top: 18px;
+    color: #9fb1cc;
+    font-size: 12px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .student-photo-section {
+        padding: 20px 15px;
+    }
+
+    .student-camera-frame {
+        max-width: 250px;
+    }
+
+}
+/* WORLDWISE NEW LIGHT DASHBOARD */
+
+#dashboard.worldwise-dashboard {
+    display: none;
+    min-height: 100vh;
+    background: #f4f8ff;
+    color: #172554;
+    font-family: Arial, sans-serif;
+    padding: 0;
+}
+
+/* SIDEBAR */
+
+.dashboard-sidebar {
+    width: 245px;
+    background: #e8f2ff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.dashboard-sidebar h2 {
+    color: #075985;
+    margin-bottom: 40px;
+}
+
+.dashboard-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dashboard-sidebar nav a {
+    text-decoration: none;
+    color: #334155;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.dashboard-sidebar nav a:hover,
+.dashboard-sidebar nav a.active {
+    background: #cce7ff;
+    color: #0369a1;
+}
+
+/* SIDEBAR PROFILE */
+
+.sidebar-profile {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.sidebar-profile h4 {
+    font-size: 12px;
+}
+
+.sidebar-profile p {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-profile button {
+    margin-left: auto;
+    padding: 8px;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard-main {
+    margin-left: 245px;
+    padding: 40px;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.dashboard-header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+.dashboard-search {
+    display: flex;
+    background: white;
+    padding: 7px;
+    border-radius: 12px;
+    border: 1px solid #dbeafe;
+}
+
+.dashboard-search input {
+    border: none;
+    outline: none;
+    padding: 10px;
+    width: 220px;
+}
+
+.dashboard-search button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9px;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-heading {
+    margin-bottom: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.dashboard-card {
+    background: #e6f4ff;
+    border: 1px solid #d1eaff;
+    padding: 25px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 100, 180, 0.1);
+}
+
+.dashboard-card span {
+    font-size: 32px;
+}
+
+.dashboard-card h3 {
+    margin: 15px 0 10px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+.dashboard-card button {
+    margin-top: 15px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+/* CONTINUE LEARNING */
+
+.continue-learning {
+    margin-top: 35px;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    border: 1px solid #dbeafe;
+}
+
+.continue-learning p {
+    margin-top: 10px;
+    color: #64748b;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-sidebar {
+        width: 100%;
+        position: relative;
+        min-height: auto;
+    }
+
+    .dashboard-sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-profile {
+        margin-top: 20px;
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+    .dashboard-search {
+        width: 100%;
+    }
+
+    .dashboard-search input {
+        width: 100%;
+    }
+
+}
+/* WORLDWISE WELCOME TOAST */
+
+#welcomeToast {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #075985, #071b3a);
+    color: white;
+    padding: 16px 28px;
+    border-radius: 15px;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    z-index: 99999;
+    font-weight: 700;
+}
+
+#welcomeToast.show {
+    display: flex;
+    animation: welcomeAppear 4s ease forwards;
+}
+
+@keyframes welcomeAppear {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+    15%, 75% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
+/* WORLDWISE MOBILE RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .container,
+    .main-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    button {
+        max-width: 100%;
+        font-size: 14px;
+        padding: 12px 16px;
+    }
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .card,
+    .subject-card,
+    .feature-card {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+}
+#registrationPanel {
+    display: none;
+}
+
+#registrationPanel.active {
+    display: block;
+}

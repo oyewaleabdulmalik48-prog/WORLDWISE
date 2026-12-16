@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WORLDWISE | Explore Beyond Limits</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header id="publicHeader">
+
+        <h2>🌍 WORLDWISE</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#account">Login</a>
+        </nav>
+
+        <button onclick="open registration()">
+            Join Us
+        </button>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <p>WELCOME TO THE FUTURE OF POSSIBILITIES</p>
+
+        <h1>
+            Discover a World of
+            <span>Unlimited Possibilities.</span>
+        </h1>
+
+        <p>
+            Learn new skills, explore global opportunities,
+            communicate across languages and experience
+            the power of artificial intelligence.
+        </p>
+
+        <div>
+
+            <button onclick="document.openRegistration()
+                Get Started →
+            </button>
+
+            <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                Explore Features
+            </button>
+
+        </div>
+
+        <br>
+
+        <p>🌍 ONE PLATFORM. ENDLESS POSSIBILITIES.</p>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section id="features">
+
+        <h2>Explore WORLDWISE</h2>
+
+        <p>
+            Everything you need to learn, grow,
+            discover and succeed.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+
+                <h3>🤖 AI Assistant</h3>
+
+                <p>
+                    Your intelligent companion for questions,
+                    ideas, creativity and everyday assistance.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>📚 Education Centre</h3>
+
+                <p>
+                    Explore educational resources,
+                    practise subjects and test your knowledge.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>🎓 Opportunities</h3>
+
+                <p>
+                    Discover scholarships, competitions,
+                    programmes and valuable opportunities.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>💻 Skills Academy</h3>
+
+                <p>
+                    Develop practical digital skills
+                    and prepare for the future.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>🌐 Language Centre</h3>
+
+                <p>
+                    Explore different languages
+                    and improve global communication.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>📅 Personal Assistant</h3>
+
+                <p>
+                    Organise your activities,
+                    manage tasks and plan your day.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <h2>Think Beyond Borders.</h2>
+
+        <p>
+            WORLDWISE is a technology platform designed
+            to connect people with knowledge, education,
+            innovation and opportunities.
+
+            <br><br>
+
+            Our mission is to make learning,
+            technology and personal development
+            accessible to people around the world.
+        </p>
+
+    </section>
+
+
+    <!-- REGISTRATION SECTION -->
+
+    <section id="account">
+      <div id="registrationPanel">
+
+        <h2>Join WORLDWISE 🌍</h2>
+
+        <p>
+            Create your account and begin exploring
+            endless possibilities.
+        </p>
+
+        <form id="registerForm">
+
+    <input
+        type="text"
+        id="fullName"
+        placeholder="Enter your full name"
+        required
+    >
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter your email address"
+        required
+    >
+
+    <!-- STUDENT PROFILE PHOTO -->
+    <div class="student-photo-section">
+
+        <h3>Student Profile Photo</h3>
+
+        <p>Take a clear picture of your face for your student profile.</p>
+
+        <div class="student-camera-frame">
+
+            <div id="cameraPlaceholder">
+                <span>📷</span>
+                <p>Your photo will appear here</p>
+            </div>
+
+            <video
+                id="studentCamera"
+                autoplay
+                playsinline
+                style="display:none;"
+            ></video>
+
+            <canvas
+                id="studentCanvas"
+                width="400"
+                height="400"
+            ></canvas>
+
+            <img
+                id="studentPhotoPreview"
+                alt="Student profile photo"
+                style="display:none;"
+            >
+
+        </div>
+
+        <div class="student-camera-buttons">
+
+            <button
+                type="button"
+                id="openCameraBtn"
+                onclick="startStudentCamera()"
+            >
+                📷 Open Camera
+            </button>
+
+            <button
+                type="button"
+                id="capturePhotoBtn"
+                onclick="captureStudentPhoto()"
+                style="display:none;"
+            >
+                Capture Photo
+            </button>
+
+            <button
+                type="button"
+                id="retakePhotoBtn"
+                onclick="startStudentCamera()"
+                style="display:none;"
+            >
+                ↻ Retake Photo
+            </button>
+
+        </div>
+
+        <small>Make sure your face is clearly visible.</small>
+
+    </div>
+          <!-- CREATE PASSWORD -->
+
+<input
+    type="password"
+    id="newPassword"
+    placeholder="Create your password"
+    minlength="6"
+    required
+>
+
+<input
+    type="password"
+    id="confirmPassword"
+    placeholder="Confirm your password"
+    minlength="6"
+    required
+>
+
+    <!-- REGISTER BUTTON -->
+
+<button type="submit" id="registerBtn">
+    CREATE ACCOUNT →
+</button>
+
+</form>
+
+<p>
+    Already have an account?
+    <a href="#login">Login</a>
+</p>
+</div><!-- WORLDWISE PROFESSIONAL LOGIN SECTION -->
+
+<section id="login" class="login-section">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            🌍
+        </div>
+
+        <h2>WELCOME BACK</h2>
+
+        <p class="login-subtitle">
+            Sign in to continue your WORLDWISE journey.
+        </p>
+
+        <form id="loginForm">
+
+    <div class="login-input-group">
+        <label for="loginPassword">Password</label>
+
+        <div class="password-wrapper">
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="button" id="togglePassword">
+                Show
+            </button>
+        </div>
+    </div>
+
+    <div class="login-options">
+        <a href="#" onclick="resetWorldwisePassword(); return false;">
+            Forgot Password?
+        </a>
+    </div>
+
+    <button type="submit" id="loginButton">
+        LOGIN →
+    </button>
+
+</form>
+        <p class="login-footer">
+            Welcome to a world of possibilities.
+        </p>
+
+    </div>
+
+</section>
+ <!-- WORLDWISE NEW DASHBOARD -->
+
+<section id="dashboard" class="worldwise-dashboard" style="display:none;">
+
+    <aside class="dashboard-sidebar">
+
+        <h2>🌍 WORLDWISE</h2>
+
+        <nav>
+            <a href="#" class="active">🏠 Dashboard</a>
+            <a href="#">🤖 AI Assistant</a>
+            <a href="#">📚 Education Centre</a>
+            <a href="#">🎓 Opportunities</a>
+            <a href="#">💻 Skills Academy</a>
+            <a href="#">🌐 Language Centre</a>
+            <a href="#">📅 Personal Assistant</a>
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <img id="userProfilePhoto" src=""
+                 style="width:45px;height:45px;border-radius:50%;object-fit:cover;display:none;">
+
+            <div id="defaultProfileIcon">👤</div>
+
+            <div>
+                <h4 id="userName">WORLDWISE Member</h4>
+                <p id="userEmail">Welcome</p>
+            </div>
+
+            <button id="logoutButton">↗</button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p>Discover, learn and grow with WORLDWISE.</p>
+            </div>
+
+            <div class="dashboard-search">
+                <input type="search" placeholder="Search anything...">
+                <button>🔍</button>
+            </div>
+
+        </header>
+
+
+        <h2 class="dashboard-heading">Explore WORLDWISE</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <span>🤖</span>
+                <h3>AI Assistant</h3>
+                <p>Explore ideas and get intelligent assistance.</p>
+                <button onclick="openAI()">Explore →</button>
+            </div>
+
+            <div class="dashboard-card">
+                <span>📚</span>
+                <h3>Education Centre</h3>
+                <p>Learn subjects, practise and test your knowledge.</p>
+                <button onclick="openEducation()">Explore →</button>
+            </div>
+
+            <div class="dashboard-card">
+                <span>🎓</span>
+                <h3>Global Opportunities</h3>
+                <p>Discover scholarships and programmes.</p>
+                <button>Explore →</button>
+            </div>
+
+            <div class="dashboard-card">
+                <span>💻</span>
+                <h3>Skills Academy</h3>
+                <p>Develop valuable digital skills.</p>
+                <button>Explore →</button>
+            </div>
+
+            <div class="dashboard-card">
+                <span>🌐</span>
+                <h3>Language Centre</h3>
+                <p>Discover languages and improve communication.</p>
+                <button>Explore →</button>
+            </div>
+
+            <div class="dashboard-card">
+                <span>📅</span>
+                <h3>Personal Assistant</h3>
+                <p>Organise your tasks and activities.</p>
+                <button>Explore →</button>
+            </div>
+
+        </div>
+
+
+        <section class="continue-learning">
+            <h2>Continue where you left off</h2>
+            <p>Your learning journey continues here.</p>
+        </section>
+
+    </main>
+
+</section>      <!-- PASSWORD RESET SECTION -->
+<section id="passwordReset" style="display:none;">
+
+    <h2>Create a New Password 🔐</h2>
+
+    <p>Enter your new password below.</p>
+
+    <input
+        type="password"
+        id="newPassword"
+        placeholder="Enter new password"
+        required
+    >
+
+    <button onclick="updateWorldwisePassword()">
+        Update Password
+    </button>
+
+</section>
+  <!-- WORLDWISE AI ASSISTANT -->
+
+<section id="aiAssistant" style="display:none;">
+
+    <h2>🤖 WORLDWISE AI</h2>
+
+    <p>Your intelligent companion for knowledge and creativity.</p>
+  <button onclick="closeAI()">
+    ← Back to Dashboard
+</button>
+
+    <div class="ai-chat-container">
+
+        <div class="ai-chat-header">
+            <h3>WORLDWISE Assistant</h3>
+            <span>● Online</span>
+        </div>
+
+        <div id="chatMessages">
+
+            <div class="ai-message">
+                Hello! 👋 Welcome to WORLDWISE AI.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <form id="aiChatForm">
+
+            <input
+                type="text"
+                id="aiMessage"
+                placeholder="Ask me anything..."
+                required
+            >
+
+            <button type="submit">Send ➤</button>
+
+        </form>
+
+    </div>
+
+</section>
+  <!-- WORLDWISE EDUCATION CENTRE -->
+
+<!-- WORLDWISE DEPARTMENT SELECTION -->
+
+<section id="educationCentre" style="display:none;">
+
+    <h2>📚 WORLDWISE EDUCATION CENTRE</h2>
+
+    <p>Choose your department to begin learning.</p>
+
+    <button onclick="closeEducation()">← Back to Dashboard</button>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>🔬 SCIENCE DEPARTMENT</h3>
+            <p>Explore science, technology and mathematics.</p>
+            <button onclick="selectDepartment('Science')">
+                Enter Science →
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎨 ARTS DEPARTMENT</h3>
+            <p>Explore languages, humanities and creative subjects.</p>
+            <button onclick="selectDepartment('Arts')">
+                Enter Arts →
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <h3>💼 COMMERCIAL DEPARTMENT</h3>
+            <p>Explore business, finance and commerce.</p>
+            <button onclick="selectDepartment('Commercial')">
+                Enter Commercial →
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WORLDWISE SUBJECT SELECTION -->
+
+<section id="departmentSubjects" style="display:none;">
+
+    <h2 id="departmentTitle">DEPARTMENT SUBJECTS</h2>
+
+    <p>Choose a subject to continue.</p>
+
+    <div id="departmentSubjectsContainer" class="features"></div>
+
+    <button onclick="backToDepartments()">
+        ← Back to Departments
+    </button>
+
+</section>
+  <!-- WORLDWISE BIOLOGY PAGE -->
+
+<section id="biologyPage" style="display:none;">
+
+    <h2>🧬 WORLDWISE BIOLOGY</h2>
+
+    <p>Welcome to your Biology learning centre.</p>
+
+    <button onclick="closeBiology()">← Back to Subjects</button>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>📚 Biology Notes</h3>
+            <p>Study important Biology topics.</p>
+            <button onclick="openBiologyNotes()">Read Notes →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎓 Biology Lessons</h3>
+            <p>Understand Biology concepts step by step.</p>
+           <button onclick="openBiologyLessons()">Start Lessons →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>✍️ Practice Questions</h3>
+            <p>Practise what you have learned.</p>
+            <button onclick="openBiologyPractice()">Start Practice →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🏆 Biology Quiz</h3>
+            <p>Test your Biology knowledge.</p>
+            <button onclick="openBiologyQuiz()">Take Quiz →</button>
+        </div>
+
+    </div>
+
+</section>
+  <!-- BIOLOGY NOTES PAGE -->
+
+<section id="biologyNotes" style="display:none;">
+
+    <h2>📚 WORLDWISE BIOLOGY NOTES</h2>
+
+    <p>Explore Biology topics and improve your understanding.</p>
+
+    <button onclick="closeBiologyNotes()">← Back to Biology</button>
+
+    <div class="feature-card">
+        <h3>1. Introduction to Biology</h3>
+        <p>Biology is the scientific study of living organisms.</p>
+        <p>It helps us understand plants, animals, microorganisms and their environments.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>2. Characteristics of Living Things</h3>
+        <p>Living things carry out important life processes known as MRS GREN:</p>
+        <ul>
+            <li>Movement</li>
+            <li>Respiration</li>
+            <li>Sensitivity</li>
+            <li>Growth</li>
+            <li>Reproduction</li>
+            <li>Excretion</li>
+            <li>Nutrition</li>
+        </ul>
+    </div>
+
+    <div class="feature-card">
+        <h3>3. Cell Structure</h3>
+        <p>The cell is the basic structural and functional unit of life.</p>
+        <p>Important cell parts include:</p>
+        <ul>
+            <li>Nucleus – controls cell activities.</li>
+            <li>Cell membrane – controls substances entering and leaving.</li>
+            <li>Cytoplasm – contains structures where many cell activities occur.</li>
+            <li>Mitochondrion – releases energy through cellular respiration.</li>
+        </ul>
+    </div>
+
+    <div class="feature-card">
+        <h3>4. Classification of Living Things</h3>
+        <p>Classification is the grouping of organisms according to their similarities and differences.</p>
+    </div>
+
+</section>
+  <!-- BIOLOGY LESSONS PAGE -->
+
+<section id="biologyLessons" style="display:none;">
+
+    <h2>🎓 WORLDWISE BIOLOGY LESSONS</h2>
+
+    <p>Learn Biology step by step.</p>
+
+    <button onclick="closeBiologyLessons()">← Back to Biology</button>
+
+    <div class="feature-card">
+        <h3>Lesson 1: Introduction to Biology</h3>
+        <p>Biology is the scientific study of life and living organisms.</p>
+        <p>It helps us understand how plants, animals and microorganisms live and interact with their environment.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Lesson 2: Characteristics of Living Things</h3>
+        <p>Living organisms carry out seven major life processes known as MRS GREN.</p>
+        <p>These are Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion and Nutrition.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Lesson 3: Cell Structure</h3>
+        <p>A cell is the basic structural and functional unit of life.</p>
+        <p>The nucleus controls cell activities, while the cell membrane regulates what enters and leaves the cell.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Lesson 4: Classification</h3>
+        <p>Classification is the scientific grouping of organisms according to their similarities and differences.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Lesson 5: Nutrition</h3>
+        <p>Nutrition is the process by which organisms obtain and use food for energy, growth and repair.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>Lesson 6: Respiration</h3>
+        <p>Respiration is the process by which cells release energy from food.</p>
+    </div>
+
+</section>
+  <!-- BIOLOGY PRACTICE PAGE -->
+
+<section id="biologyPractice" style="display:none;">
+
+    <h2>✍️ WORLDWISE BIOLOGY PRACTICE</h2>
+
+    <p>Test your understanding of Biology.</p>
+
+    <button onclick="closeBiologyPractice()">← Back to Biology</button>
+
+    <div class="feature-card">
+
+        <h3>Question 1</h3>
+
+        <p>What is the basic structural and functional unit of life?</p>
+
+        <button onclick="checkBiologyAnswer(1, 'A')">
+            A. Tissue
+        </button>
+
+        <button onclick="checkBiologyAnswer(1, 'B')">
+            B. Cell
+        </button>
+
+        <button onclick="checkBiologyAnswer(1, 'C')">
+            C. Organ
+        </button>
+
+        <button onclick="checkBiologyAnswer(1, 'D')">
+            D. System
+        </button>
+
+        <p id="biologyFeedback1"></p>
+
+    </div>
+
+    <div class="feature-card">
+
+        <h3>Question 2</h3>
+
+        <p>Which organelle controls the activities of a cell?</p>
+
+        <button onclick="checkBiologyAnswer(2, 'A')">
+            A. Cytoplasm
+        </button>
+
+        <button onclick="checkBiologyAnswer(2, 'B')">
+            B. Cell membrane
+        </button>
+
+        <button onclick="checkBiologyAnswer(2, 'C')">
+            C. Nucleus
+        </button>
+
+        <button onclick="checkBiologyAnswer(2, 'D')">
+            D. Vacuole
+        </button>
+
+        <p id="biologyFeedback2"></p>
+
+    </div>
+
+</section>
+  <!-- WORLDWISE BIOLOGY QUIZ -->
+
+<section id="biologyQuiz" style="display:none;">
+
+    <h2>🏆 WORLDWISE BIOLOGY QUIZ</h2>
+
+    <p>Challenge yourself and test your Biology knowledge!</p>
+
+    <button onclick="closeBiologyQuiz()">← Back to Biology</button>
+
+    <div class="feature-card" id="quizQuestionContainer">
+        <p>Loading questions...</p>
+    </div>
+
+    <h3 id="quizScore">Your score: 0</h3>
+
+</section>
+  <!-- MATHEMATICS CLASS SELECTION -->
+
+<section id="mathClassSelection" style="display:none;">
+
+    <h2>📐 WORLDWISE MATHEMATICS</h2>
+
+    <p>Please select your class to continue.</p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>📘 SS1</h3>
+            <p>Senior Secondary School Year One</p>
+            <button onclick="selectMathClass('SS1')">
+                Enter SS1 →
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <h3>📗 SS2</h3>
+            <p>Senior Secondary School Year Two</p>
+            <button onclick="selectMathClass('SS2')">
+                Enter SS2 →
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <h3>📙 SS3</h3>
+            <p>Senior Secondary School Year Three</p>
+            <button onclick="selectMathClass('SS3')">
+                Enter SS3 →
+            </button>
+        </div>
+
+    </div>
+
+    <button onclick="closeMathClassSelection()">
+        ← Back to Subjects
+    </button>
+
+</section>
+    <!-- SELECTED MATHEMATICS CLASS CONTENT -->
+
+<section id="selectedMathContent" style="display:none;">
+
+    <h2 id="selectedMathTitle">MATHEMATICS</h2>
+
+    <p id="selectedMathDescription">
+        Welcome to your Mathematics learning centre.
+    </p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>📚 Read Notes</h3>
+            <p>Study topics for your selected class.</p>
+            <button onclick="openMathNotes()">Read Notes →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎓 Start Lessons</h3>
+            <p>Learn Mathematics step by step.</p>
+            <button>Start Lessons →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>✍️ Start Practice</h3>
+            <p>Practise Mathematics questions.</p>
+            <button>Start Practice →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🏆 Take Quiz</h3>
+            <p>Test your Mathematics knowledge.</p>
+            <button onclick="openMathematicsQuiz()">Take Quiz →</button>
+          <button onclick="openMathLeaderboard()">
+    🏆 View Leaderboard
+</button>
+          <button onclick="openMathPerformanceDashboard()">
+    📊 Performance Dashboard
+</button>
+        </div>
+
+    </div>
+
+    <button onclick="closeSelectedMathContent()">← Back to Class Selection</button>
+
+</section>
+  <!-- WORLDWISE MATHEMATICS LESSONS -->
+
+<section id="mathematicsLessons" style="display:none;">
+
+    <h2 id="mathLessonsTitle">📚 MATHEMATICS LESSONS</h2>
+
+    <p id="mathLessonsDescription">
+        Select a topic to begin learning.
+    </p>
+
+    <div id="mathLessonsContainer" class="features">
+
+    </div>
+  <!-- MATHEMATICS LESSON VIEWER -->
+
+<div id="mathLessonViewer" class="feature-card" style="display:none;">
+
+    <h2 id="mathLessonTitle"></h2>
+
+    <div id="mathLessonContent"></div>
+
+    <button onclick="closeMathLesson()">
+        ← Back to Lessons
+    </button>
+
+</div>
+
+    <button onclick="closeMathLessons()">
+        ← Back to Mathematics
+    </button>
+
+</section>
+  <!-- WORLDWISE MATHEMATICS PRACTICE -->
+
+<section id="mathematicsPractice" style="display:none;">
+
+    <h2 id="mathPracticeTitle">✍️ MATHEMATICS PRACTICE</h2>
+
+    <p>Practise questions for your selected class.</p>
+
+    <div id="mathPracticeContainer" class="features">
+
+    </div>
+
+    <button onclick="closeMathPractice()">
+        ← Back to Mathematics
+    </button>
+
+</section>
+  <!-- MATHEMATICS NOTES -->
+<section id="mathematicsNotes" style="display:none;">
+
+    <h2>📚 WORLDWISE MATHEMATICS NOTES</h2>
+    <p>Senior Secondary School (SS1–SS3)</p>
+
+    <div class="feature-card">
+        <h3>📘 SS1 MATHEMATICS</h3>
+        <p>Foundation topics and essential mathematical concepts.</p>
+        <button onclick="openMathLevel('ss1')">Explore SS1</button>
+    </div>
+
+    <div class="feature-card">
+        <h3>📗 SS2 MATHEMATICS</h3>
+        <p>Intermediate mathematics and advanced calculations.</p>
+        <button onclick="openMathLevel('ss2')">Explore SS2</button>
+    </div>
+
+    <div class="feature-card">
+        <h3>📙 SS3 MATHEMATICS</h3>
+        <p>Advanced topics and WAEC/NECO examination preparation.</p>
+        <button onclick="openMathLevel('ss3')">Explore SS3</button>
+    </div>
+
+    <button onclick="closeMathNotes()">← Back to Mathematics</button>
+
+</section>
+  <!-- SS1 MATHEMATICS NOTES -->
+<section id="ss1MathNotes" style="display:none;">
+    <h2>📘 SS1 MATHEMATICS</h2>
+    <p>Senior Secondary School Year One</p>
+
+    <div class="feature-card">
+        <h3>Topics</h3>
+        <ol>
+            <li>Number Bases</li>
+            <li>Fractions, Decimals and Percentages</li>
+            <li>Approximation and Significant Figures</li>
+            <li>Indices and Standard Form</li>
+            <li>Logarithms</li>
+            <li>Algebraic Expressions</li>
+            <li>Linear Equations</li>
+            <li>Factorisation</li>
+            <li>Geometry and Angles</li>
+            <li>Mensuration</li>
+            <li>Statistics</li>
+            <li>Sets</li>
+        </ol>
+    </div>
+
+    <button onclick="closeMathLevel('ss1MathNotes')">← Back to Levels</button>
+</section>
+
+<!-- SS2 MATHEMATICS NOTES -->
+<section id="ss2MathNotes" style="display:none;">
+    <h2>📗 SS2 MATHEMATICS</h2>
+    <p>Senior Secondary School Year Two</p>
+
+    <div class="feature-card">
+        <h3>Topics</h3>
+        <ol>
+            <li>Quadratic Equations</li>
+            <li>Simultaneous Equations</li>
+            <li>Sequences and Series</li>
+            <li>Variation</li>
+            <li>Surds</li>
+            <li>Trigonometry</li>
+            <li>Coordinate Geometry</li>
+            <li>Circle Geometry</li>
+            <li>Probability</li>
+            <li>Statistics</li>
+            <li>Vectors</li>
+            <li>Bearings and Distances</li>
+        </ol>
+    </div>
+
+    <button onclick="closeMathLevel('ss2MathNotes')">← Back to Levels</button>
+</section>
+
+<!-- SS3 MATHEMATICS NOTES -->
+<section id="ss3MathNotes" style="display:none;">
+    <h2>📙 SS3 MATHEMATICS</h2>
+    <p>Senior Secondary School Year Three</p>
+
+    <div class="feature-card">
+        <h3>Topics</h3>
+        <ol>
+            <li>Differentiation</li>
+            <li>Integration</li>
+            <li>Advanced Trigonometry</li>
+            <li>Permutations and Combinations</li>
+            <li>Probability Distributions</li>
+            <li>Advanced Coordinate Geometry</li>
+            <li>Circle Theorems</li>
+            <li>Mensuration of Solids</li>
+            <li>Linear Programming</li>
+            <li>Statistics and Data Analysis</li>
+            <li>Revision of WAEC and NECO Topics</li>
+        </ol>
+    </div>
+
+    <button onclick="closeMathLevel('ss3MathNotes')">← Back to Levels</button>
+</section>
+<!-- MATHEMATICS NOTES PAGE -->
+<section id="mathematicsNotes" style="display:none;">
+
+    <h2>📚 Mathematics Notes</h2>
+
+    <p>Welcome to your Mathematics study centre.</p>
+
+    <div class="feature-card">
+        <h3>Number System</h3>
+        <p>Learn about natural numbers, whole numbers, integers and rational numbers.</p>
+        <button onclick="openMathTopic('numberSystem')">
+            Read Topic
+        </button>
+    </div>
+
+    <div class="feature-card">
+        <h3>Algebra</h3>
+        <p>Understand algebraic expressions, equations and simplification.</p>
+        <button onclick="openMathTopic('algebra')">
+            Read Topic
+        </button>
+    </div>
+
+    <div class="feature-card">
+        <h3>Geometry</h3>
+        <p>Explore angles, shapes, lines and geometrical figures.</p>
+        <button onclick="openMathTopic('geometry')">
+            Read Topic
+        </button>
+    </div>
+
+    <button onclick="closeMathNotes()">← Back to Mathematics</button>
+
+</section>
+<!-- WORLDWISE MATHEMATICS QUIZ -->
+
+<section id="mathematicsQuiz" style="display:none;">
+
+    <h2>🏆 WORLDWISE MATHEMATICS QUIZ</h2>
+
+    <p>Challenge yourself and test your Mathematics knowledge!</p>
+
+    <button onclick="closeMathematicsQuiz()">← Back to Mathematics</button>
+
+    <div class="feature-card" id="mathematicsQuestionContainer">
+        <p>Loading questions...</p>
+    </div>
+
+    <h3 id="mathematicsQuizScore">Your score: 0</h3>
+
+</section>
+  
+  <!-- FOOTER -->
+
+    <footer>
+ <MARQUEE>
+        <h3>🌍 WORLDWISE</h3>
+
+        <p>Knowledge. Innovation. Opportunities.</p>
+
+        <p>
+            One World. Unlimited Possibilities.
+        </p>
+
+        <br>
+
+        <p>
+           © 2026 WORLDWISE. All rights reserved.
+        </p>
+ </MARQUEE>
+    </footer>
+
+
+    <!-- SUPABASE CONNECTION -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="script.js"></script>
+<!-- WORLDWISE MATHEMATICS LEADERBOARD -->
+
+<!-- MATHEMATICS PERFORMANCE DASHBOARD -->
+
+<section id="mathPerformanceDashboard" style="display:none;">
+
+    <h2>📊 MATHEMATICS PERFORMANCE DASHBOARD</h2>
+
+    <div id="mathPerformanceContainer"></div>
+
+    <button onclick="closeMathPerformanceDashboard()">
+        ← Back to Mathematics
+    </button>
+
+</section>
+  <section id="mathLeaderboard" style="display:none;">
+
+    <h2>🏆 WORLDWISE MATHEMATICS LEADERBOARD</h2>
+
+    <p>See how students are performing!</p>
+
+  <div class="leaderboard-filters">
+
+    <button onclick="loadMathLeaderboard('SS1')">SS1</button>
+
+    <button onclick="loadMathLeaderboard('SS2')">SS2</button>
+
+    <button onclick="loadMathLeaderboard('SS3')">SS3</button>
+
+</div>
+    <div id="mathLeaderboardContainer">
+        <p>Loading leaderboard...</p>
+    </div>
+
+    <button onclick="closeMathLeaderboard()">
+        ← Back to Mathematics
+    </button>
+
+</section>
+<!-- WORLDWISE MATHEMATICS CERTIFICATE -->
+
+<section id="mathCertificate" style="display:none;">
+
+    <div class="certificate">
+
+        <h1>🏆 WORLDWISE</h1>
+
+        <h2 id="certificateAwardTitle">
+    CERTIFICATE OF ACHIEVEMENT
+</h2>
+        <p>This certificate is proudly presented to</p>
+
+        <h1 id="certificateStudentName">Student Name</h1>
+
+        <p>For successfully completing Mathematics Practice.</p>
+
+        <h2 id="certificateClass">SS1 MATHEMATICS</h2>
+
+        <h2 id="certificateScore">Score: 80%</h2>
+
+        <p>Keep learning. Keep achieving!</p>
+
+        <h3>WORLDWISE EDUCATION</h3>
+
+        <button onclick="window.print()">🖨️ Print Certificate</button>
+      <button onclick="window.print()">
+    📄 Download Certificate (PDF)
+</button>
+
+        <button onclick="closeMathCertificate()">← Back</button>
+
+    </div>
+
+</section>
+<!-- WORLDWISE GENERAL CLASS SELECTION -->
+
+<section id="generalClassSelection" style="display:none;">
+
+    <h2 id="generalSubjectTitle">SELECT YOUR CLASS</h2>
+
+    <p>Choose your class to continue learning.</p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>SS1</h3>
+            <button onclick="openGeneralSubjectClass('SS1')">
+                Open SS1 →
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <h3>SS2</h3>
+            <button onclick="openGeneralSubjectClass('SS2')">
+                Open SS2 →
+            </button>
+        </div>
+
+        <div class="feature-card">
+            <h3>SS3</h3>
+            <button onclick="openGeneralSubjectClass('SS3')">
+                Open SS3 →
+            </button>
+        </div>
+
+    </div>
+
+    <button onclick="backToDepartmentSubjects()">
+        ← Back to Subjects
+    </button>
+
+</section>
+<!-- WORLDWISE GENERAL SUBJECT LEARNING CENTRE -->
+
+<section id="generalSubjectLearning" style="display:none;">
+
+    <h2 id="generalLearningTitle">SUBJECT LEARNING CENTRE</h2>
+
+    <p id="generalLearningClass">SS1</p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <h3>📖 Study Notes</h3>
+            <p>Read detailed subject notes.</p>
+            <button onclick="openGeneralNotes()">Read Notes →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎥 Video Lessons</h3>
+            <p>Learn through video lessons.</p>
+            <button onclick="openGeneralLessons()">Watch Lessons →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>✍️ Practice Questions</h3>
+            <p>Improve your understanding.</p>
+            <button onclick="openGeneralPractice()">Start Practice →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🏆 Subject Quiz</h3>
+            <p>Test your knowledge.</p>
+            <button onclick="openGeneralQuiz()">Take Quiz →</button>
+        </div>
+      <div class="feature-card">
+    <h3>📜 Quiz History</h3>
+    <p>View your previous quiz results.</p>
+    <button onclick="openGeneralQuizHistory()">
+        View Quiz History →
+    </button>
+</div>
+
+        <div class="feature-card">
+            <h3>📊 Performance Dashboard</h3>
+            <p>Monitor your progress.</p>
+            <button onclick="openGeneralPerformance()">View Performance →</button>
+        </div>
+
+        <div class="feature-card">
+            <h3>🥇 Leaderboard</h3>
+            <p>See student rankings.</p>
+            <button onclick="openGeneralLeaderboard()">View Leaderboard →</button>
+        </div>
+
+    </div>
+
+    <button onclick="backToGeneralClasses()">
+        ← Back to Classes
+    </button>
+
+</section>
+<!-- WORLDWISE SUBJECT CONTENT -->
+
+<section id="generalSubjectContent" style="display:none;">
+
+    <h2 id="generalContentTitle">SUBJECT CONTENT</h2>
+
+    <div id="generalContentContainer"></div>
+
+    <button onclick="closeGeneralContent()">
+        ← Back to Learning Centre
+    </button>
+
+</section>
+<!-- SET NEW PASSWORD -->
+
+<section id="resetPasswordSection" style="display:none;">
+
+    <h2>Reset Your Password</h2>
+
+    <input
+        type="password"
+        id="resetNewPassword"
+        placeholder="Enter new password"
+        minlength="6"
+        required
+    >
+
+    <input
+        type="password"
+        id="resetConfirmPassword"
+        placeholder="Confirm new password"
+        minlength="6"
+        required
+    >
+
+    <button type="button" id="saveNewPassword">
+        SAVE NEW PASSWORD
+    </button>
+
+</section>
+<!-- WORLDWISE WELCOME NOTIFICATION -->
+
+<div id="welcomeToast">
+    <span>🌍</span>
+    <p id="welcomeMessage">Welcome back!</p>
+</div>
+</body>
+</html>
