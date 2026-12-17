@@ -390,12 +390,22 @@ if (accountSection) {
     accountSection.style.display = "block";
 }
 
-// HIDE REGISTRATION PANEL
+// SHOW AND HIDE REGISTRATION PANEL
 const registrationPanel = document.getElementById("registrationPanel");
 
-if (registrationPanel) {
-    registrationPanel.style.display = "none";
+
+function openRegistration() {
+    registrationPanel.classList.add("active");
+    registrationPanel.scrollIntoView({ behavior: "smooth" });
 }
+
+function closeRegistration() {
+    registrationPanel.classList.remove("active");
+}
+
+// Make both functions available to the HTML buttons
+window.openRegistration = openRegistration;
+window.closeRegistration = closeRegistration;
 
 // SHOW DASHBOARD
 dashboard.style.setProperty("display", "block", "important");
