@@ -6647,3 +6647,31 @@ document.getElementById("saveNewPassword").addEventListener("click", async funct
 
     document.getElementById("resetPasswordSection").style.display = "none";
 });
+// WORLDWISE FEATURES PAGE
+
+function showFeatures() {
+    document.getElementById("publicHeader").style.display = "none";
+    document.querySelector(".hero").style.display = "none";
+    document.getElementById("features").style.display = "block";
+    document.getElementById("about").style.display = "none";
+    document.getElementById("account").style.display = "none";
+    document.getElementById("login").style.display = "none";
+    document.querySelector("footer").style.display = "none";
+
+    window.scrollTo(0, 0);
+}
+
+function showHome() {
+    document.getElementById("publicHeader").style.display = "";
+    document.querySelector(".hero").style.display = "";
+    document.getElementById("features").style.display = "none";
+    document.getElementById("about").style.display = "";
+    document.getElementById("account").style.display = "";
+    document.getElementById("login").style.display = "";
+    document.querySelector("footer").style.display = "";
+
+    window.scrollTo(0, 0);
+}
+
+window.showFeatures = showFeatures;
+window.showHome = showHome;
