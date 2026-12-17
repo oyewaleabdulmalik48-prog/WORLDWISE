@@ -391,9 +391,7 @@ if (accountSection) {
 }
 
 // SHOW AND HIDE REGISTRATION PANEL
-const registrationPanel = document.getElementById("registrationPanel");
-
-
+        
 function openRegistration() {
     registrationPanel.classList.add("active");
     registrationPanel.scrollIntoView({ behavior: "smooth" });
