@@ -531,12 +531,12 @@ window.closeAI = function() {
     });
 
 };
+
 // WORLDWISE AI CHAT SYSTEM
 
 const aiChatForm = document.getElementById("aiChatForm");
 
-aiChatForm.addEventListener("submit", function(event) {
-
+aiChatForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const messageInput = document.getElementById("aiMessage");
@@ -544,35 +544,51 @@ aiChatForm.addEventListener("submit", function(event) {
 
     const message = messageInput.value.trim();
 
-    if (message === "") {
-        return;
-    }
+    if (!message) return;
 
     // Display user's message
     const userMessage = document.createElement("div");
-
     userMessage.className = "ai-message user-message";
-
     userMessage.textContent = message;
-
     chatMessages.appendChild(userMessage);
 
-    // Clear input
     messageInput.value = "";
 
-    // Temporary response
+    // Show waiting message
     const aiReply = document.createElement("div");
-
     aiReply.className = "ai-message";
-
-    aiReply.textContent =
-        "Thanks for your message! WORLDWISE AI is being connected to its intelligence system. 🌍";
-
+    aiReply.textContent = "WORLDWISE AI is thinking... 🌍";
     chatMessages.appendChild(aiReply);
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
+    try {
+        // Send message to Supabase Edge Function
+        const { data, error } = await db.functions.invoke(
+            "worldwise-ai",
+            {
+                body: { message: message }
+            }
+        );
+
+        if (error) throw error;
+
+        if (!data || !data.reply) {
+            throw new Error("No response received from Worldwise AI.");
+        }
+
+        aiReply.textContent = data.reply;
+
+    } catch (error) {
+        console.error("Worldwise AI error:", error);
+
+        aiReply.textContent =
+            "Sorry, Worldwise AI could not respond. Please try again.";
+    }
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
 });
+
 // WORLDWISE EDUCATION CENTRE
 
 window.openEducation = function() {
