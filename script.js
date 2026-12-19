@@ -1,3 +1,47 @@
+/* WORLDWISE EXPLORE PAGE VIEW
+   Uses the existing index.html; no additional page is required. */
+window.openExplorePage = function () {
+    const header = document.getElementById("publicHeader");
+    const home = document.getElementById("home");
+    const features = document.getElementById("features");
+    const about = document.getElementById("about");
+    const account = document.getElementById("account");
+    const dashboard = document.getElementById("dashboard");
+
+    [header, home, about, account, dashboard].forEach(function (section) {
+        if (section) section.style.setProperty("display", "none", "important");
+    });
+
+    if (features) {
+        features.style.setProperty("display", "block", "important");
+        features.style.minHeight = "100vh";
+        features.style.paddingTop = "24px";
+        features.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+};
+
+window.closeExplorePage = function () {
+    const header = document.getElementById("publicHeader");
+    const home = document.getElementById("home");
+    const features = document.getElementById("features");
+    const about = document.getElementById("about");
+    const account = document.getElementById("account");
+    const dashboard = document.getElementById("dashboard");
+
+    if (header) header.style.removeProperty("display");
+    if (home) home.style.setProperty("display", "flex", "important");
+    if (features) {
+        features.style.setProperty("display", "block", "important");
+        features.style.removeProperty("min-height");
+        features.style.removeProperty("padding-top");
+    }
+    if (about) about.style.setProperty("display", "block", "important");
+    if (account) account.style.removeProperty("display");
+    if (dashboard) dashboard.style.setProperty("display", "none", "important");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 /* WORLDWISE PUBLIC HOMEPAGE ACTIONS
    Fixes the Join Us and Get Started buttons. */
 window.openRegistration = function () {

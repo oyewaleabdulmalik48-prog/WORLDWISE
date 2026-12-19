@@ -54,7 +54,7 @@
                 Get Started →
             </button>
 
-            <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            <button type="button" onclick="openExplorePage()">
                 Explore Features
             </button>
 
@@ -70,6 +70,10 @@
     <!-- FEATURES SECTION -->
 
     <section id="features">
+
+        <button type="button" onclick="closeExplorePage()" style="margin-bottom:20px;">
+            ← Back to Home
+        </button>
 
         <h2>Explore WORLDWISE</h2>
 
