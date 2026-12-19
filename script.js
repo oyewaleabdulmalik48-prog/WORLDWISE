@@ -66,6 +66,29 @@ window.openRegistration = function () {
     }
 };
 
+/* Return from registration/login screens to the public homepage. */
+window.closeAccountPage = function () {
+    const header = document.getElementById("publicHeader");
+    const home = document.getElementById("home");
+    const features = document.getElementById("features");
+    const about = document.getElementById("about");
+    const account = document.getElementById("account");
+    const registrationPanel = document.getElementById("registrationPanel");
+    const loginSection = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
+
+    if (header) header.style.removeProperty("display");
+    if (home) home.style.setProperty("display", "flex", "important");
+    if (features) features.style.removeProperty("display");
+    if (about) about.style.removeProperty("display");
+    if (account) account.style.setProperty("display", "none", "important");
+    if (registrationPanel) registrationPanel.style.removeProperty("display");
+    if (loginSection) loginSection.style.removeProperty("display");
+    if (dashboard) dashboard.style.setProperty("display", "none", "important");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 window.openWorldwiseLogin = function () {
     const account = document.getElementById("account");
     const registrationPanel = document.getElementById("registrationPanel");
