@@ -1,67 +1,42 @@
 /* WORLDWISE PUBLIC HOMEPAGE ACTIONS
    Fixes the Join Us and Get Started buttons. */
-window.openPublicHome = function () {
-    const show = (id, display) => {
-        const element = document.getElementById(id);
-        if (element) element.style.display = display;
-    };
-    show("publicHeader", "flex");
-    show("home", "flex");
-    show("features", "none");
-    show("about", "none");
-    show("account", "none");
-    show("registrationPanel", "none");
-    show("login", "none");
-    show("dashboard", "none");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-window.openFeatures = function () {
-    const show = (id, display) => {
-        const element = document.getElementById(id);
-        if (element) element.style.display = display;
-    };
-    show("publicHeader", "none");
-    show("home", "none");
-    show("about", "none");
-    show("account", "none");
-    show("registrationPanel", "none");
-    show("login", "none");
-    show("dashboard", "none");
-    show("features", "block");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
 window.openRegistration = function () {
-    const show = (id, display) => {
-        const element = document.getElementById(id);
-        if (element) element.style.display = display;
-    };
-    show("publicHeader", "none");
-    show("home", "none");
-    show("features", "none");
-    show("about", "none");
-    show("login", "none");
-    show("dashboard", "none");
-    show("account", "block");
-    show("registrationPanel", "block");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const header = document.getElementById("publicHeader");
+    const home = document.getElementById("home");
+    const features = document.getElementById("features");
+    const about = document.getElementById("about");
+    const account = document.getElementById("account");
+    const registrationPanel = document.getElementById("registrationPanel");
+    const loginSection = document.getElementById("login");
+
+    [header, home, features, about].forEach(function (section) {
+        if (section) section.style.display = "none";
+    });
+
+    if (account) account.style.display = "block";
+    if (registrationPanel) registrationPanel.style.display = "block";
+    if (loginSection) loginSection.style.display = "none";
+
+    if (account) {
+        account.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 };
 
 window.openWorldwiseLogin = function () {
-    const show = (id, display) => {
-        const element = document.getElementById(id);
-        if (element) element.style.display = display;
-    };
-    show("publicHeader", "none");
-    show("home", "none");
-    show("features", "none");
-    show("about", "none");
-    show("registrationPanel", "none");
-    show("dashboard", "none");
-    show("account", "block");
-    show("login", "block");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const account = document.getElementById("account");
+    const registrationPanel = document.getElementById("registrationPanel");
+    const loginSection = document.getElementById("login");
+
+    ["publicHeader", "home", "features", "about"].forEach(function (id) {
+        const section = document.getElementById(id);
+        if (section) section.style.display = "none";
+    });
+
+    if (account) account.style.display = "block";
+    if (registrationPanel) registrationPanel.style.display = "none";
+    if (loginSection) loginSection.style.display = "block";
+
+    if (loginSection) loginSection.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 
@@ -543,7 +518,7 @@ try {
 
 const logoutButton = document.getElementById("logoutButton");
 
-logoutButton.addEventListener("click", async function() {
+if (logoutButton) logoutButton.addEventListener("click", async function() {
 
     const { error } = await db.auth.signOut();
 
@@ -556,6 +531,8 @@ logoutButton.addEventListener("click", async function() {
 
     // Hide dashboard
     document.getElementById("dashboard").style.display = "none";
+    const modulePage = document.getElementById("worldwiseModule");
+    if (modulePage) modulePage.style.display = "none";
 
     // Show homepage sections
   document.getElementById("publicHeader").style.display = "";
@@ -571,11 +548,52 @@ logoutButton.addEventListener("click", async function() {
     });
 
 });
+// WORLDWISE SIDEBAR NAVIGATION HELPERS
+window.setWorldwiseActiveLink = function(key) {
+    document.querySelectorAll("[data-dashboard-link]").forEach(function(link) {
+        link.classList.toggle("active", link.dataset.dashboardLink === key);
+    });
+};
+
+window.showWorldwiseDashboard = function() {
+    ["aiAssistant", "educationCentre", "worldwiseModule"].forEach(function(id) {
+        const page = document.getElementById(id);
+        if (page) page.style.display = "none";
+    });
+    const dashboard = document.getElementById("dashboard");
+    if (dashboard) dashboard.style.display = "block";
+    window.setWorldwiseActiveLink("dashboard");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.openWorldwiseModule = function(title, description) {
+    ["dashboard", "aiAssistant", "educationCentre"].forEach(function(id) {
+        const page = document.getElementById(id);
+        if (page) page.style.display = "none";
+    });
+    const modulePage = document.getElementById("worldwiseModule");
+    if (!modulePage) return;
+    document.getElementById("worldwiseModuleTitle").textContent = title;
+    document.getElementById("worldwiseModuleDescription").textContent = description;
+    modulePage.style.display = "block";
+    const activeMap = {
+        "Global Opportunities": "opportunities",
+        "Skills Academy": "skills",
+        "Language Centre": "languages",
+        "Personal Assistant": "assistant"
+    };
+    window.setWorldwiseActiveLink(activeMap[title] || "dashboard");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 // OPEN WORLDWISE AI
 
 window.openAI = function() {
 
     document.getElementById("dashboard").style.display = "none";
+    const modulePage = document.getElementById("worldwiseModule");
+    if (modulePage) modulePage.style.display = "none";
+    window.setWorldwiseActiveLink("ai");
 
     document.getElementById("aiAssistant").style.display = "block";
 
@@ -593,7 +611,7 @@ window.closeAI = function() {
 
     document.getElementById("aiAssistant").style.display = "none";
 
-    document.getElementById("dashboard").style.display = "block";
+    window.showWorldwiseDashboard();
 
     window.scrollTo({
         top: 0,
@@ -648,6 +666,9 @@ aiChatForm.addEventListener("submit", function(event) {
 window.openEducation = function() {
 
     document.getElementById("dashboard").style.display = "none";
+    const modulePage = document.getElementById("worldwiseModule");
+    if (modulePage) modulePage.style.display = "none";
+    window.setWorldwiseActiveLink("education");
 
     document.getElementById("educationCentre").style.display = "block";
 
@@ -665,7 +686,7 @@ window.closeEducation = function() {
 
     document.getElementById("educationCentre").style.display = "none";
 
-    document.getElementById("dashboard").style.display = "block";
+    window.showWorldwiseDashboard();
 
     window.scrollTo({
         top: 0,

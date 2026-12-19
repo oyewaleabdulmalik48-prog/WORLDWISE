@@ -54,7 +54,7 @@
                 Get Started →
             </button>
 
-            <button onclick="openFeatures()">
+            <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
                 Explore Features
             </button>
 
@@ -71,7 +71,6 @@
 
     <section id="features">
 
-        <button type="button" class="public-back-button" onclick="openPublicHome()">← Back to Home</button>
         <h2>Explore WORLDWISE</h2>
 
         <p>
@@ -183,7 +182,6 @@
     <section id="account">
       <div id="registrationPanel">
 
-        <button type="button" class="public-back-button" onclick="openPublicHome()">← Back to Home</button>
         <h2>Join WORLDWISE 🌍</h2>
 
         <p>
@@ -371,14 +369,14 @@
 
         <h2>🌍 WORLDWISE</h2>
 
-        <nav>
-            <a href="#" class="active">🏠 Dashboard</a>
-            <a href="#">🤖 AI Assistant</a>
-            <a href="#">📚 Education Centre</a>
-            <a href="#">🎓 Opportunities</a>
-            <a href="#">💻 Skills Academy</a>
-            <a href="#">🌐 Language Centre</a>
-            <a href="#">📅 Personal Assistant</a>
+        <nav class="dashboard-navigation" aria-label="Dashboard navigation">
+            <a href="#dashboard" class="active" data-dashboard-link="dashboard" onclick="showWorldwiseDashboard(); return false;">🏠 Dashboard</a>
+            <a href="#aiAssistant" data-dashboard-link="ai" onclick="openAI(); return false;">🤖 AI Assistant</a>
+            <a href="#educationCentre" data-dashboard-link="education" onclick="openEducation(); return false;">📚 Education Centre</a>
+            <a href="#worldwiseModule" data-dashboard-link="opportunities" onclick="openWorldwiseModule('Global Opportunities','Discover scholarships, competitions, programmes and other opportunities.'); return false;">🎓 Opportunities</a>
+            <a href="#worldwiseModule" data-dashboard-link="skills" onclick="openWorldwiseModule('Skills Academy','Build practical digital skills through guided learning paths.'); return false;">💻 Skills Academy</a>
+            <a href="#worldwiseModule" data-dashboard-link="languages" onclick="openWorldwiseModule('Language Centre','Explore languages and build confidence in global communication.'); return false;">🌐 Language Centre</a>
+            <a href="#worldwiseModule" data-dashboard-link="assistant" onclick="openWorldwiseModule('Personal Assistant','Organise your activities, tasks and daily plans in one place.'); return false;">📅 Personal Assistant</a>
         </nav>
 
         <div class="sidebar-profile">
@@ -418,53 +416,6 @@
 
         <h2 class="dashboard-heading">Explore WORLDWISE</h2>
 
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-                <span>🤖</span>
-                <h3>AI Assistant</h3>
-                <p>Explore ideas and get intelligent assistance.</p>
-                <button onclick="openAI()">Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>📚</span>
-                <h3>Education Centre</h3>
-                <p>Learn subjects, practise and test your knowledge.</p>
-                <button onclick="openEducation()">Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>🎓</span>
-                <h3>Global Opportunities</h3>
-                <p>Discover scholarships and programmes.</p>
-                <button>Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>💻</span>
-                <h3>Skills Academy</h3>
-                <p>Develop valuable digital skills.</p>
-                <button>Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>🌐</span>
-                <h3>Language Centre</h3>
-                <p>Discover languages and improve communication.</p>
-                <button>Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>📅</span>
-                <h3>Personal Assistant</h3>
-                <p>Organise your tasks and activities.</p>
-                <button>Explore →</button>
-            </div>
-
-        </div>
-
-
         <section class="continue-learning">
             <h2>Continue where you left off</h2>
             <p>Your learning journey continues here.</p>
@@ -472,7 +423,19 @@
 
     </main>
 
-</section>      <!-- PASSWORD RESET SECTION -->
+</section>
+
+<section id="worldwiseModule" class="worldwise-module-page" style="display:none;">
+    <div class="worldwise-module-card">
+        <p class="module-eyebrow">WORLDWISE WORKSPACE</p>
+        <h2 id="worldwiseModuleTitle">Coming soon</h2>
+        <p id="worldwiseModuleDescription">This workspace is being prepared.</p>
+        <p class="module-status">This section is being built and will be available in a future update.</p>
+        <button type="button" onclick="showWorldwiseDashboard()">← Back to Dashboard</button>
+    </div>
+</section>
+
+<!-- PASSWORD RESET SECTION -->
 <section id="passwordReset" style="display:none;">
 
     <h2>Create a New Password 🔐</h2>
