@@ -1,42 +1,67 @@
 /* WORLDWISE PUBLIC HOMEPAGE ACTIONS
    Fixes the Join Us and Get Started buttons. */
+window.openPublicHome = function () {
+    const show = (id, display) => {
+        const element = document.getElementById(id);
+        if (element) element.style.display = display;
+    };
+    show("publicHeader", "flex");
+    show("home", "flex");
+    show("features", "none");
+    show("about", "none");
+    show("account", "none");
+    show("registrationPanel", "none");
+    show("login", "none");
+    show("dashboard", "none");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+window.openFeatures = function () {
+    const show = (id, display) => {
+        const element = document.getElementById(id);
+        if (element) element.style.display = display;
+    };
+    show("publicHeader", "none");
+    show("home", "none");
+    show("about", "none");
+    show("account", "none");
+    show("registrationPanel", "none");
+    show("login", "none");
+    show("dashboard", "none");
+    show("features", "block");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 window.openRegistration = function () {
-    const header = document.getElementById("publicHeader");
-    const home = document.getElementById("home");
-    const features = document.getElementById("features");
-    const about = document.getElementById("about");
-    const account = document.getElementById("account");
-    const registrationPanel = document.getElementById("registrationPanel");
-    const loginSection = document.getElementById("login");
-
-    [header, home, features, about].forEach(function (section) {
-        if (section) section.style.display = "none";
-    });
-
-    if (account) account.style.display = "block";
-    if (registrationPanel) registrationPanel.style.display = "block";
-    if (loginSection) loginSection.style.display = "none";
-
-    if (account) {
-        account.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const show = (id, display) => {
+        const element = document.getElementById(id);
+        if (element) element.style.display = display;
+    };
+    show("publicHeader", "none");
+    show("home", "none");
+    show("features", "none");
+    show("about", "none");
+    show("login", "none");
+    show("dashboard", "none");
+    show("account", "block");
+    show("registrationPanel", "block");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 window.openWorldwiseLogin = function () {
-    const account = document.getElementById("account");
-    const registrationPanel = document.getElementById("registrationPanel");
-    const loginSection = document.getElementById("login");
-
-    ["publicHeader", "home", "features", "about"].forEach(function (id) {
-        const section = document.getElementById(id);
-        if (section) section.style.display = "none";
-    });
-
-    if (account) account.style.display = "block";
-    if (registrationPanel) registrationPanel.style.display = "none";
-    if (loginSection) loginSection.style.display = "block";
-
-    if (loginSection) loginSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    const show = (id, display) => {
+        const element = document.getElementById(id);
+        if (element) element.style.display = display;
+    };
+    show("publicHeader", "none");
+    show("home", "none");
+    show("features", "none");
+    show("about", "none");
+    show("registrationPanel", "none");
+    show("dashboard", "none");
+    show("account", "block");
+    show("login", "block");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
 
@@ -356,8 +381,6 @@ if (!email) {
 
         document.getElementById("userName").textContent =
             user.user_metadata?.full_name || "WORLDWISE Member";
-        const greeting = document.getElementById("dashboardGreeting");
-        if (greeting) greeting.textContent = "Welcome, " + (user.user_metadata?.full_name || "WORLDWISE Member") + " 👋";
 
         document.getElementById("userEmail").textContent =
             user.email;
@@ -6882,68 +6905,3 @@ document.getElementById("saveNewPassword").addEventListener("click", async funct
     }
 })();
 
-
-
-// WORLDWISE DASHBOARD NAVIGATION AND SEARCH
-window.showDashboardHome = function () {
-    const grid = document.getElementById("dashboardFeatureGrid");
-    const banner = document.querySelector(".dashboard-banner");
-    const heading = document.querySelector(".dashboard-section-heading");
-    const continueBox = document.querySelector(".continue-learning");
-    const moduleView = document.getElementById("dashboardModuleView");
-    [grid, banner, heading, continueBox].forEach(el => { if (el) el.style.display = ""; });
-    if (moduleView) moduleView.style.display = "none";
-    document.querySelectorAll("[data-dashboard-link]").forEach(link => link.classList.remove("active"));
-    const homeLink = document.querySelector('[data-dashboard-link="home"]');
-    if (homeLink) homeLink.classList.add("active");
-    document.getElementById("dashboard").style.display = "block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-window.openDashboardModule = function (moduleName) {
-    const icons = {
-        "Global Opportunities": "🎓",
-        "Skills Academy": "💻",
-        "Language Centre": "🌐",
-        "Personal Assistant": "📅"
-    };
-    ["dashboardFeatureGrid", "dashboardNoResults"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = "none";
-    });
-    [document.querySelector(".dashboard-banner"), document.querySelector(".dashboard-section-heading"), document.querySelector(".continue-learning")].forEach(el => {
-        if (el) el.style.display = "none";
-    });
-    const view = document.getElementById("dashboardModuleView");
-    document.getElementById("dashboardModuleIcon").textContent = icons[moduleName] || "🌍";
-    document.getElementById("dashboardModuleTitle").textContent = moduleName;
-    document.getElementById("dashboardModuleDescription").textContent =
-        "The " + moduleName + " space is part of the WORLDWISE roadmap. We will build this section next.";
-    view.style.display = "block";
-    document.querySelectorAll("[data-dashboard-link]").forEach(link => link.classList.remove("active"));
-    const key = {"Global Opportunities":"opportunities","Skills Academy":"skills","Language Centre":"languages","Personal Assistant":"assistant"}[moduleName];
-    const activeLink = document.querySelector('[data-dashboard-link="' + key + '"]');
-    if (activeLink) activeLink.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
-(function setupWorldwiseDashboardSearch() {
-    const input = document.getElementById("dashboardSearchInput");
-    const button = document.getElementById("dashboardSearchButton");
-    if (!input) return;
-    function filterCards() {
-        const query = input.value.trim().toLowerCase();
-        const cards = Array.from(document.querySelectorAll("#dashboardFeatureGrid .dashboard-card"));
-        let shown = 0;
-        cards.forEach(card => {
-            const content = (card.innerText + " " + (card.dataset.search || "")).toLowerCase();
-            const match = !query || content.includes(query);
-            card.style.display = match ? "" : "none";
-            if (match) shown++;
-        });
-        const noResults = document.getElementById("dashboardNoResults");
-        if (noResults) noResults.style.display = shown ? "none" : "block";
-    }
-    input.addEventListener("input", filterCards);
-    if (button) button.addEventListener("click", filterCards);
-})();
