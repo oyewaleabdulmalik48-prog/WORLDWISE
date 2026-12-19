@@ -25,9 +25,9 @@
             <a href="#account">Login</a>
         </nav>
 
-       <button onclick="openRegistration()">
-    Join Us
-</button>
+        <button onclick="openRegistration()">
+            Join Us
+        </button>
 
     </header>
 
@@ -49,15 +49,16 @@
         </p>
 
         <div>
-    <button onclick="openRegistration()">
-        Get Started →
-    </button>
 
-    <button onclick="showFeatures()">
-    Explore Features
-</button>
-</div>
+            <button onclick="openRegistration()">
+                Get Started →
+            </button>
 
+            <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+                Explore Features
+            </button>
+
+        </div>
 
         <br>
 
@@ -68,8 +69,7 @@
 
     <!-- FEATURES SECTION -->
 
-   <section id="features" style="display:none;">
-    <button onclick="showHome()">← Back to Home</button>
+    <section id="features">
 
         <h2>Explore WORLDWISE</h2>
 
@@ -303,10 +303,7 @@
     Already have an account?
     <a href="#login">Login</a>
 </p>
-</div>
-</section>
-
-<!-- WORLDWISE PROFESSIONAL LOGIN SECTION -->
+</div><!-- WORLDWISE PROFESSIONAL LOGIN SECTION -->
 
 <section id="login" class="login-section">
 
@@ -544,6 +541,12 @@
 
     <div class="features">
 
+        <div class="feature-card exam-entry-card">
+            <h3>🏆 EXAMINATION PREPARATION</h3>
+            <p>Prepare for JAMB, WAEC, NECO and Common Entrance with timed CBT practice.</p>
+            <button onclick="openExamHub()">Enter Exam Centre →</button>
+        </div>
+
         <div class="feature-card">
             <h3>🔬 SCIENCE DEPARTMENT</h3>
             <p>Explore science, technology and mathematics.</p>
@@ -572,6 +575,65 @@
 
 </section>
 
+
+<!-- WORLDWISE EXAMINATION PREPARATION CENTRE -->
+<section id="examHub" class="exam-section" style="display:none;">
+    <div class="exam-topline">
+        <span class="exam-eyebrow">WORLDWISE • EXAM PREPARATION</span>
+        <span class="exam-status">● LEARNING MODE</span>
+    </div>
+    <h2>Prepare. Practise. Perform.</h2>
+    <p class="exam-intro">Choose your examination and practise with a focused computer-based test experience.</p>
+    <button class="exam-back" onclick="closeExamHub()">← Back to Education Centre</button>
+
+    <div class="exam-category-grid">
+        <button class="exam-category" onclick="selectExam('JAMB')"><span>🎓</span><strong>JAMB / UTME</strong><small>University entrance preparation</small></button>
+        <button class="exam-category" onclick="selectExam('WAEC')"><span>📘</span><strong>WAEC</strong><small>Senior school certificate practice</small></button>
+        <button class="exam-category" onclick="selectExam('NECO')"><span>📝</span><strong>NECO</strong><small>National examination practice</small></button>
+        <button class="exam-category" onclick="selectExam('Common Entrance')"><span>🏫</span><strong>COMMON ENTRANCE</strong><small>Primary school entrance practice</small></button>
+        <button class="exam-category" onclick="selectExam('JSS1–SS3')"><span>📚</span><strong>JSS1 – SS3</strong><small>Build knowledge by school level</small></button>
+    </div>
+
+    <div id="examSetup" class="exam-panel" style="display:none;">
+        <h3 id="selectedExamTitle">Set up your practice</h3>
+        <p>Choose a subject. This starter version contains sample questions; add verified past questions before using it as a full exam bank.</p>
+        <label for="examSubject">Subject</label>
+        <select id="examSubject">
+            <option value="English">English Language</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Biology">Biology</option>
+        </select>
+        <div class="exam-meta-row">
+            <span>⏱ 15 minutes</span><span>❓ 5 questions max</span><span>✓ Instant marking</span>
+        </div>
+        <button class="exam-primary" onclick="startWorldwiseCBT()">Start CBT Practice →</button>
+    </div>
+
+    <div id="cbtScreen" class="exam-panel" style="display:none;">
+        <div class="cbt-toolbar">
+            <span id="cbtExamLabel">JAMB • English</span>
+            <span class="cbt-timer" id="cbtTimer">15:00</span>
+        </div>
+        <div class="cbt-progress-track"><div id="cbtProgress"></div></div>
+        <div class="cbt-question-meta"><span id="cbtQuestionCount">Question 1 of 5</span><span id="cbtAnsweredCount">0 answered</span></div>
+        <h3 id="cbtQuestionText"></h3>
+        <div id="cbtOptions" class="cbt-options"></div>
+        <div class="cbt-controls">
+            <button class="exam-secondary" onclick="moveCBTQuestion(-1)">← Previous</button>
+            <button class="exam-primary" id="cbtNextButton" onclick="moveCBTQuestion(1)">Next question →</button>
+        </div>
+        <button class="cbt-submit" onclick="submitWorldwiseCBT(false)">Submit practice</button>
+    </div>
+
+    <div id="cbtResult" class="exam-panel cbt-result" style="display:none;">
+        <div class="result-icon">🏆</div>
+        <h3>Practice completed</h3>
+        <p id="cbtScoreText"></p>
+        <p id="cbtResultMessage"></p>
+        <button class="exam-primary" onclick="restartWorldwiseCBT()">Practise another subject →</button>
+        <button class="exam-secondary" onclick="closeExamHub()">Back to Education Centre</button>
+    </div>
+</section>
 
 <!-- WORLDWISE SUBJECT SELECTION -->
 
@@ -1116,7 +1178,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <script src="script.js"></script>
 <!-- WORLDWISE MATHEMATICS LEADERBOARD -->
 
 <!-- MATHEMATICS PERFORMANCE DASHBOARD -->
@@ -1335,7 +1396,6 @@
     <span>🌍</span>
     <p id="welcomeMessage">Welcome back!</p>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
+      <script src="script.js"></script>
 </body>
 </html>

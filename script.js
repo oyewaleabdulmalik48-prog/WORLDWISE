@@ -390,20 +390,12 @@ if (accountSection) {
     accountSection.style.display = "block";
 }
 
-// SHOW AND HIDE REGISTRATION PANEL
+// HIDE REGISTRATION PANEL
+const registrationPanel = document.getElementById("registrationPanel");
 
-function openRegistration() {
-    registrationPanel.classList.add("active");
-    registrationPanel.scrollIntoView({ behavior: "smooth" });
+if (registrationPanel) {
+    registrationPanel.style.display = "none";
 }
-
-function closeRegistration() {
-    registrationPanel.classList.remove("active");
-}
-
-// Make both functions available to the HTML buttons
-window.openRegistration = openRegistration;
-window.closeRegistration = closeRegistration;
 
 // SHOW DASHBOARD
 dashboard.style.setProperty("display", "block", "important");
@@ -539,12 +531,12 @@ window.closeAI = function() {
     });
 
 };
-
 // WORLDWISE AI CHAT SYSTEM
 
 const aiChatForm = document.getElementById("aiChatForm");
 
-aiChatForm.addEventListener("submit", async function(event) {
+aiChatForm.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     const messageInput = document.getElementById("aiMessage");
@@ -552,51 +544,35 @@ aiChatForm.addEventListener("submit", async function(event) {
 
     const message = messageInput.value.trim();
 
-    if (!message) return;
+    if (message === "") {
+        return;
+    }
 
     // Display user's message
     const userMessage = document.createElement("div");
+
     userMessage.className = "ai-message user-message";
+
     userMessage.textContent = message;
+
     chatMessages.appendChild(userMessage);
 
+    // Clear input
     messageInput.value = "";
 
-    // Show waiting message
+    // Temporary response
     const aiReply = document.createElement("div");
+
     aiReply.className = "ai-message";
-    aiReply.textContent = "WORLDWISE AI is thinking... 🌍";
+
+    aiReply.textContent =
+        "Thanks for your message! WORLDWISE AI is being connected to its intelligence system. 🌍";
+
     chatMessages.appendChild(aiReply);
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
-    try {
-        // Send message to Supabase Edge Function
-        const { data, error } = await db.functions.invoke(
-            "worldwise-ai",
-            {
-                body: { message: message }
-            }
-        );
-
-        if (error) throw error;
-
-        if (!data || !data.reply) {
-            throw new Error("No response received from Worldwise AI.");
-        }
-
-        aiReply.textContent = data.reply;
-
-    } catch (error) {
-        console.error("Worldwise AI error:", error);
-
-        aiReply.textContent =
-            "Sorry, Worldwise AI could not respond. Please try again.";
-    }
-
-    chatMessages.scrollTop = chatMessages.scrollHeight;
 });
-
 // WORLDWISE EDUCATION CENTRE
 
 window.openEducation = function() {
@@ -6647,31 +6623,214 @@ document.getElementById("saveNewPassword").addEventListener("click", async funct
 
     document.getElementById("resetPasswordSection").style.display = "none";
 });
-// WORLDWISE FEATURES PAGE
 
-function showFeatures() {
-    document.getElementById("publicHeader").style.display = "none";
-    document.querySelector(".hero").style.display = "none";
-    document.getElementById("features").style.display = "block";
-    document.getElementById("about").style.display = "none";
-    document.getElementById("account").style.display = "none";
-    document.getElementById("login").style.display = "none";
-    document.querySelector("footer").style.display = "none";
+/* ==========================================
+   WORLDWISE EXAMINATION CENTRE — CBT PRACTICE
+   Starter question bank. Add reviewed questions
+   before presenting this as a full past-question bank.
+========================================== */
+(function () {
+    const questionBank = {
+        English: [
+            { q: "Choose the word nearest in meaning to “brief”.", options: [" lengthy", "short", "unclear", "difficult"], answer: 1, explanation: "Brief means short in duration or length." },
+            { q: "Which of these is a noun?", options: ["Quickly", "Beautiful", "Teacher", "Run"], answer: 2, explanation: "A teacher is a person, and nouns name people, places, things or ideas." },
+            { q: "Choose the correctly punctuated sentence.", options: ["Where are you.", "Where are you?", "where are you?", "Where are you!"], answer: 1, explanation: "A direct question ends with a question mark." },
+            { q: "The plural form of “child” is ____.", options: ["Childs", "Childes", "Children", "Childrens"], answer: 2, explanation: "Children is the irregular plural of child." },
+            { q: "Choose the opposite of “ancient”.", options: ["Old", "Modern", "Historic", "Former"], answer: 1, explanation: "Modern is the opposite of ancient." }
+        ],
+        Mathematics: [
+            { q: "Evaluate 12 × 8.", options: ["86", "92", "96", "108"], answer: 2, explanation: "12 multiplied by 8 equals 96." },
+            { q: "What is 25% of 200?", options: ["25", "40", "50", "75"], answer: 2, explanation: "25% is one quarter; 200 ÷ 4 = 50." },
+            { q: "Solve: 3x = 21.", options: ["6", "7", "8", "9"], answer: 1, explanation: "Divide both sides by 3: x = 7." },
+            { q: "Find the perimeter of a square with side 5 cm.", options: ["10 cm", "15 cm", "20 cm", "25 cm"], answer: 2, explanation: "Perimeter = 4 × side = 4 × 5 = 20 cm." },
+            { q: "Express 0.75 as a fraction in its simplest form.", options: ["1/2", "2/3", "3/4", "4/5"], answer: 2, explanation: "0.75 = 75/100 = 3/4." }
+        ],
+        Biology: [
+            { q: "What is the basic structural and functional unit of life?", options: ["Tissue", "Organ", "Cell", "System"], answer: 2, explanation: "The cell is the basic structural and functional unit of life." },
+            { q: "Which cell organelle controls most cell activities?", options: ["Nucleus", "Vacuole", "Cell wall", "Ribosome"], answer: 0, explanation: "The nucleus contains genetic material and helps control cell activities." },
+            { q: "Which process releases energy from food in cells?", options: ["Photosynthesis", "Respiration", "Transpiration", "Excretion"], answer: 1, explanation: "Cellular respiration releases energy from food." },
+            { q: "Which of these is a producer in a food chain?", options: ["Goat", "Grass", "Lion", "Mushroom"], answer: 1, explanation: "Green plants such as grass make their own food through photosynthesis." },
+            { q: "The movement of water through a selectively permeable membrane is called ____.", options: ["Diffusion", "Osmosis", "Active transport", "Evaporation"], answer: 1, explanation: "Osmosis is the movement of water across a selectively permeable membrane." }
+        ]
+    };
 
-    window.scrollTo(0, 0);
-}
+    let selectedExam = "JAMB";
+    let activeQuestions = [];
+    let currentQuestion = 0;
+    let answers = {};
+    let secondsLeft = 15 * 60;
+    let timerHandle = null;
+    let submitted = false;
 
-function showHome() {
-    document.getElementById("publicHeader").style.display = "";
-    document.querySelector(".hero").style.display = "";
-    document.getElementById("features").style.display = "none";
-    document.getElementById("about").style.display = "";
-    document.getElementById("account").style.display = "";
-    document.getElementById("login").style.display = "";
-    document.querySelector("footer").style.display = "";
+    const byId = id => document.getElementById(id);
+    const show = (id, visible) => {
+        const el = byId(id);
+        if (el) el.style.display = visible ? "block" : "none";
+    };
 
-    window.scrollTo(0, 0);
-}
+    window.openExamHub = function () {
+        show("educationCentre", false);
+        show("examHub", true);
+        show("examSetup", false);
+        show("cbtScreen", false);
+        show("cbtResult", false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-window.showFeatures = showFeatures;
-window.showHome = showHome;
+    window.closeExamHub = function () {
+        stopTimer();
+        show("examHub", false);
+        show("educationCentre", true);
+        show("examSetup", false);
+        show("cbtScreen", false);
+        show("cbtResult", false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.selectExam = function (exam) {
+        selectedExam = exam;
+        byId("selectedExamTitle").textContent = exam + " Practice Setup";
+        show("examSetup", true);
+        show("cbtScreen", false);
+        show("cbtResult", false);
+        byId("examSetup").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.startWorldwiseCBT = function () {
+        const subject = byId("examSubject").value;
+        activeQuestions = (questionBank[subject] || []).slice();
+        if (!activeQuestions.length) {
+            alert("There are no starter questions for this subject yet.");
+            return;
+        }
+        currentQuestion = 0;
+        answers = {};
+        submitted = false;
+        secondsLeft = 15 * 60;
+        byId("cbtExamLabel").textContent = selectedExam + " • " + subject;
+        show("examSetup", false);
+        show("cbtResult", false);
+        show("cbtScreen", true);
+        renderCBTQuestion();
+        updateTimerDisplay();
+        stopTimer();
+        timerHandle = window.setInterval(() => {
+            secondsLeft -= 1;
+            updateTimerDisplay();
+            if (secondsLeft <= 0) submitWorldwiseCBT(true);
+        }, 1000);
+        byId("cbtScreen").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(secondsLeft / 60);
+        const secs = secondsLeft % 60;
+        byId("cbtTimer").textContent =
+            String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        byId("cbtTimer").classList.toggle("timer-warning", secondsLeft <= 60);
+    }
+
+    function renderCBTQuestion() {
+        const item = activeQuestions[currentQuestion];
+        byId("cbtQuestionCount").textContent =
+            "Question " + (currentQuestion + 1) + " of " + activeQuestions.length;
+        byId("cbtAnsweredCount").textContent =
+            Object.keys(answers).length + " answered";
+        byId("cbtQuestionText").textContent = item.q;
+        byId("cbtProgress").style.width =
+            (((currentQuestion + 1) / activeQuestions.length) * 100) + "%";
+        const options = byId("cbtOptions");
+        options.innerHTML = "";
+        item.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "cbt-option" + (answers[currentQuestion] === index ? " selected" : "");
+            button.innerHTML = "<span>" + String.fromCharCode(65 + index) + "</span>";
+            const label = document.createElement("strong");
+            label.textContent = option.trim();
+            button.appendChild(label);
+            button.addEventListener("click", () => {
+                if (submitted) return;
+                answers[currentQuestion] = index;
+                renderCBTQuestion();
+            });
+            options.appendChild(button);
+        });
+        byId("cbtNextButton").textContent =
+            currentQuestion === activeQuestions.length - 1 ? "Review answers →" : "Next question →";
+        byId("cbtAnsweredCount").textContent =
+            Object.keys(answers).length + " answered";
+    }
+
+    window.moveCBTQuestion = function (direction) {
+        if (direction > 0 && currentQuestion === activeQuestions.length - 1) {
+            const unanswered = activeQuestions.length - Object.keys(answers).length;
+            if (unanswered && !confirm("You have " + unanswered + " unanswered question(s). Review or continue to submit?")) {
+                return;
+            }
+            submitWorldwiseCBT(false);
+            return;
+        }
+        currentQuestion = Math.max(0, Math.min(activeQuestions.length - 1, currentQuestion + direction));
+        renderCBTQuestion();
+    };
+
+    window.submitWorldwiseCBT = function (autoSubmitted) {
+        if (submitted || !activeQuestions.length) return;
+        if (!autoSubmitted && !confirm("Submit your answers now?")) return;
+        submitted = true;
+        stopTimer();
+        let score = 0;
+        activeQuestions.forEach((item, index) => {
+            if (answers[index] === item.answer) score++;
+        });
+        const percent = Math.round((score / activeQuestions.length) * 100);
+        byId("cbtScoreText").textContent =
+            score + " / " + activeQuestions.length + " correct • " + percent + "%";
+        byId("cbtResultMessage").textContent = autoSubmitted
+            ? "Time is up. Review the explanations and keep practising."
+            : "Your practice has been marked. Review the explanations as you study.";
+        const result = byId("cbtResult");
+        result.querySelectorAll(".cbt-review-item").forEach(el => el.remove());
+        activeQuestions.forEach((item, index) => {
+            const review = document.createElement("div");
+            review.className = "cbt-review-item";
+            const chosen = answers[index] === undefined ? "Not answered" :
+                String.fromCharCode(65 + answers[index]) + ". " + item.options[answers[index]];
+            const correct = String.fromCharCode(65 + item.answer) + ". " + item.options[item.answer];
+            const heading = document.createElement("strong");
+            heading.textContent = (index + 1) + ". " + item.q;
+            const yourAnswer = document.createElement("p");
+            yourAnswer.textContent = "Your answer: " + chosen;
+            const correctAnswer = document.createElement("p");
+            correctAnswer.textContent = "Correct answer: " + correct;
+            const explanation = document.createElement("small");
+            explanation.textContent = item.explanation;
+            review.append(heading, yourAnswer, correctAnswer, explanation);
+            result.insertBefore(review, result.querySelector(".exam-primary"));
+        });
+        show("cbtScreen", false);
+        show("cbtResult", true);
+        result.scrollIntoView({ behavior: "smooth", block: "start" });
+        try {
+            const history = JSON.parse(localStorage.getItem("worldwiseCBTHistory") || "[]");
+            history.unshift({ exam: selectedExam, score, total: activeQuestions.length, percent, date: new Date().toISOString() });
+            localStorage.setItem("worldwiseCBTHistory", JSON.stringify(history.slice(0, 30)));
+        } catch (error) {
+            console.warn("Could not save local CBT history:", error);
+        }
+    };
+
+    window.restartWorldwiseCBT = function () {
+        show("cbtResult", false);
+        show("examSetup", true);
+        byId("examSetup").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    function stopTimer() {
+        if (timerHandle) {
+            window.clearInterval(timerHandle);
+            timerHandle = null;
+        }
+    }
+})();
