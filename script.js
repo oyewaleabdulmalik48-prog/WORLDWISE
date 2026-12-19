@@ -1,47 +1,3 @@
-/* WORLDWISE EXPLORE PAGE VIEW
-   Uses the existing index.html; no additional page is required. */
-window.openExplorePage = function () {
-    const header = document.getElementById("publicHeader");
-    const home = document.getElementById("home");
-    const features = document.getElementById("features");
-    const about = document.getElementById("about");
-    const account = document.getElementById("account");
-    const dashboard = document.getElementById("dashboard");
-
-    [header, home, about, account, dashboard].forEach(function (section) {
-        if (section) section.style.setProperty("display", "none", "important");
-    });
-
-    if (features) {
-        features.style.setProperty("display", "block", "important");
-        features.style.minHeight = "100vh";
-        features.style.paddingTop = "24px";
-        features.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-};
-
-window.closeExplorePage = function () {
-    const header = document.getElementById("publicHeader");
-    const home = document.getElementById("home");
-    const features = document.getElementById("features");
-    const about = document.getElementById("about");
-    const account = document.getElementById("account");
-    const dashboard = document.getElementById("dashboard");
-
-    if (header) header.style.removeProperty("display");
-    if (home) home.style.setProperty("display", "flex", "important");
-    if (features) {
-        features.style.setProperty("display", "block", "important");
-        features.style.removeProperty("min-height");
-        features.style.removeProperty("padding-top");
-    }
-    if (about) about.style.setProperty("display", "block", "important");
-    if (account) account.style.removeProperty("display");
-    if (dashboard) dashboard.style.setProperty("display", "none", "important");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
 /* WORLDWISE PUBLIC HOMEPAGE ACTIONS
    Fixes the Join Us and Get Started buttons. */
 window.openRegistration = function () {
@@ -66,41 +22,21 @@ window.openRegistration = function () {
     }
 };
 
-/* Return from registration/login screens to the public homepage. */
-window.closeAccountPage = function () {
-    const header = document.getElementById("publicHeader");
-    const home = document.getElementById("home");
-    const features = document.getElementById("features");
-    const about = document.getElementById("about");
-    const account = document.getElementById("account");
-    const registrationPanel = document.getElementById("registrationPanel");
-    const loginSection = document.getElementById("login");
-    const dashboard = document.getElementById("dashboard");
-
-    if (header) header.style.removeProperty("display");
-    if (home) home.style.setProperty("display", "flex", "important");
-    if (features) features.style.removeProperty("display");
-    if (about) about.style.removeProperty("display");
-    if (account) account.style.setProperty("display", "none", "important");
-    if (registrationPanel) registrationPanel.style.removeProperty("display");
-    if (loginSection) loginSection.style.removeProperty("display");
-    if (dashboard) dashboard.style.setProperty("display", "none", "important");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
-
 window.openWorldwiseLogin = function () {
     const account = document.getElementById("account");
     const registrationPanel = document.getElementById("registrationPanel");
     const loginSection = document.getElementById("login");
 
+    ["publicHeader", "home", "features", "about"].forEach(function (id) {
+        const section = document.getElementById(id);
+        if (section) section.style.display = "none";
+    });
+
     if (account) account.style.display = "block";
     if (registrationPanel) registrationPanel.style.display = "none";
     if (loginSection) loginSection.style.display = "block";
 
-    if (loginSection) {
-        loginSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (loginSection) loginSection.scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 
@@ -248,7 +184,7 @@ const rememberMe = document.getElementById("rememberMe");
 
 // SHOW / HIDE PASSWORD
 
-togglePassword.addEventListener("click", function() {
+if (togglePassword && loginPassword) togglePassword.addEventListener("click", function() {
 
     if (loginPassword.type === "password") {
 
@@ -270,11 +206,9 @@ togglePassword.addEventListener("click", function() {
 const savedEmail = localStorage.getItem("worldwiseRememberedEmail");
 
 if (savedEmail) {
-
-    document.getElementById("loginEmail").value = savedEmail;
-
-    rememberMe.checked = true;
-
+    const loginEmailInput = document.getElementById("loginEmail");
+    if (loginEmailInput) loginEmailInput.value = savedEmail;
+    if (rememberMe) rememberMe.checked = true;
 }
 
 
@@ -284,14 +218,19 @@ loginForm.addEventListener("submit", async function(/** @type {SubmitEvent} */ e
 
     e.preventDefault();
 
-    const email = localStorage.getItem("worldwiseRememberedEmail");
-
-const password = loginPassword.value;
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = loginPassword.value;
 
 if (!email) {
-    alert("No registered account found on this device. Please register first.");
+    alert("Please enter the email address you used to register.");
     return;
 }
+
+    if (rememberMe && rememberMe.checked) {
+        localStorage.setItem("worldwiseRememberedEmail", email);
+    } else {
+        localStorage.removeItem("worldwiseRememberedEmail");
+    }
 
     try {
 
