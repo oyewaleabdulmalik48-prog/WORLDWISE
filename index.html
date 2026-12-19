@@ -364,113 +364,107 @@
  <!-- WORLDWISE NEW DASHBOARD -->
 
 <section id="dashboard" class="worldwise-dashboard" style="display:none;">
-
     <aside class="dashboard-sidebar">
-
         <h2>🌍 WORLDWISE</h2>
-
-        <nav>
-            <a href="#" class="active">🏠 Dashboard</a>
-            <a href="#">🤖 AI Assistant</a>
-            <a href="#">📚 Education Centre</a>
-            <a href="#">🎓 Opportunities</a>
-            <a href="#">💻 Skills Academy</a>
-            <a href="#">🌐 Language Centre</a>
-            <a href="#">📅 Personal Assistant</a>
+        <p class="sidebar-caption">YOUR WORLD. YOUR FUTURE.</p>
+        <nav aria-label="Dashboard navigation">
+            <a href="#" class="active" data-dashboard-link="home" onclick="showDashboardHome();return false;">🏠 <span>Dashboard</span></a>
+            <a href="#" data-dashboard-link="ai" onclick="openAI();return false;">🤖 <span>AI Assistant</span></a>
+            <a href="#" data-dashboard-link="education" onclick="openEducation();return false;">📚 <span>Education Centre</span></a>
+            <a href="#" data-dashboard-link="opportunities" onclick="openDashboardModule('Global Opportunities');return false;">🎓 <span>Opportunities</span></a>
+            <a href="#" data-dashboard-link="skills" onclick="openDashboardModule('Skills Academy');return false;">💻 <span>Skills Academy</span></a>
+            <a href="#" data-dashboard-link="languages" onclick="openDashboardModule('Language Centre');return false;">🌐 <span>Language Centre</span></a>
+            <a href="#" data-dashboard-link="assistant" onclick="openDashboardModule('Personal Assistant');return false;">📅 <span>Personal Assistant</span></a>
         </nav>
-
         <div class="sidebar-profile">
-
-            <img id="userProfilePhoto" src=""
-                 style="width:45px;height:45px;border-radius:50%;object-fit:cover;display:none;">
-
+            <img id="userProfilePhoto" src="" alt="Profile photo" style="width:45px;height:45px;border-radius:50%;object-fit:cover;display:none;">
             <div id="defaultProfileIcon">👤</div>
-
-            <div>
+            <div class="sidebar-profile-copy">
                 <h4 id="userName">WORLDWISE Member</h4>
                 <p id="userEmail">Welcome</p>
             </div>
-
-            <button id="logoutButton">↗</button>
-
+            <button id="logoutButton" aria-label="Log out" title="Log out">↗</button>
         </div>
-
     </aside>
 
-
     <main class="dashboard-main">
-
         <header class="dashboard-header">
-
-            <div>
-                <p>Discover, learn and grow with WORLDWISE.</p>
+            <div class="dashboard-welcome">
+                <span class="dashboard-eyebrow">YOUR PERSONAL LEARNING SPACE</span>
+                <h1 id="dashboardGreeting">Welcome to WORLDWISE 👋</h1>
+                <p>Discover, learn and grow. Your next opportunity starts here.</p>
             </div>
-
             <div class="dashboard-search">
-                <input type="search" placeholder="Search anything...">
-                <button>🔍</button>
+                <input id="dashboardSearchInput" type="search" placeholder="Search your dashboard..." aria-label="Search dashboard features">
+                <button type="button" id="dashboardSearchButton" aria-label="Search">⌕</button>
             </div>
-
         </header>
 
-
-        <h2 class="dashboard-heading">Explore WORLDWISE</h2>
-
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-                <span>🤖</span>
-                <h3>AI Assistant</h3>
-                <p>Explore ideas and get intelligent assistance.</p>
-                <button onclick="openAI()">Explore →</button>
+        <div class="dashboard-banner">
+            <div>
+                <span class="banner-tag">🌍 ONE PLATFORM. ENDLESS POSSIBILITIES.</span>
+                <h2>Make today count.</h2>
+                <p>Build knowledge, develop practical skills and discover opportunities around the world.</p>
+                <button type="button" onclick="openEducation()">Start learning <span>→</span></button>
             </div>
-
-            <div class="dashboard-card">
-                <span>📚</span>
-                <h3>Education Centre</h3>
-                <p>Learn subjects, practise and test your knowledge.</p>
-                <button onclick="openEducation()">Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>🎓</span>
-                <h3>Global Opportunities</h3>
-                <p>Discover scholarships and programmes.</p>
-                <button>Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>💻</span>
-                <h3>Skills Academy</h3>
-                <p>Develop valuable digital skills.</p>
-                <button>Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>🌐</span>
-                <h3>Language Centre</h3>
-                <p>Discover languages and improve communication.</p>
-                <button>Explore →</button>
-            </div>
-
-            <div class="dashboard-card">
-                <span>📅</span>
-                <h3>Personal Assistant</h3>
-                <p>Organise your tasks and activities.</p>
-                <button>Explore →</button>
-            </div>
-
+            <div class="banner-art" aria-hidden="true">🌎</div>
         </div>
 
+        <div class="dashboard-section-heading">
+            <div><span class="dashboard-eyebrow">EXPLORE YOUR WORLD</span><h2 class="dashboard-heading">Your learning hub</h2></div>
+            <span class="hub-count">6 areas to explore</span>
+        </div>
+
+        <div class="dashboard-grid" id="dashboardFeatureGrid">
+            <div class="dashboard-card" data-search="ai assistant questions ideas creativity intelligent">
+                <span class="card-icon">🤖</span><div class="card-label">THINK SMARTER</div>
+                <h3>AI Assistant</h3><p>Explore ideas, ask questions and get help with everyday tasks.</p>
+                <button onclick="openAI()">Explore <span>→</span></button>
+            </div>
+            <div class="dashboard-card" data-search="education centre learning subjects practice exams biology mathematics">
+                <span class="card-icon">📚</span><div class="card-label">LEARN MORE</div>
+                <h3>Education Centre</h3><p>Study subjects, practise what you know and prepare for exams.</p>
+                <button onclick="openEducation()">Explore <span>→</span></button>
+            </div>
+            <div class="dashboard-card" data-search="global opportunities scholarships programmes competitions">
+                <span class="card-icon">🎓</span><div class="card-label">GO FURTHER</div>
+                <h3>Global Opportunities</h3><p>Find scholarships, programmes and opportunities to grow.</p>
+                <button onclick="openDashboardModule('Global Opportunities')">Explore <span>→</span></button>
+            </div>
+            <div class="dashboard-card" data-search="skills academy digital skills career technology">
+                <span class="card-icon">💻</span><div class="card-label">BUILD SKILLS</div>
+                <h3>Skills Academy</h3><p>Develop practical digital skills for school, work and life.</p>
+                <button onclick="openDashboardModule('Skills Academy')">Explore <span>→</span></button>
+            </div>
+            <div class="dashboard-card" data-search="language centre languages communication translation">
+                <span class="card-icon">🌐</span><div class="card-label">CONNECT GLOBALLY</div>
+                <h3>Language Centre</h3><p>Discover languages and become a more confident communicator.</p>
+                <button onclick="openDashboardModule('Language Centre')">Explore <span>→</span></button>
+            </div>
+            <div class="dashboard-card" data-search="personal assistant calendar tasks planning schedule">
+                <span class="card-icon">📅</span><div class="card-label">STAY ORGANised</div>
+                <h3>Personal Assistant</h3><p>Organise your tasks, plan activities and stay on track.</p>
+                <button onclick="openDashboardModule('Personal Assistant')">Explore <span>→</span></button>
+            </div>
+        </div>
+        <p id="dashboardNoResults" class="dashboard-no-results" style="display:none;">No dashboard areas match your search. Try another word.</p>
 
         <section class="continue-learning">
-            <h2>Continue where you left off</h2>
-            <p>Your learning journey continues here.</p>
+            <div><span class="dashboard-eyebrow">KEEP MOVING FORWARD</span><h2>Continue where you left off</h2><p>Your learning journey continues here. Choose a subject and keep building your knowledge.</p></div>
+            <button type="button" onclick="openEducation()">Go to Education Centre →</button>
         </section>
 
+        <section id="dashboardModuleView" class="dashboard-module-view" style="display:none;">
+            <button type="button" class="module-back-button" onclick="showDashboardHome()">← Back to Dashboard</button>
+            <div class="module-placeholder-icon" id="dashboardModuleIcon">🚀</div>
+            <span class="dashboard-eyebrow">WORLDWIDE POSSIBILITIES</span>
+            <h2 id="dashboardModuleTitle">Coming soon</h2>
+            <p id="dashboardModuleDescription">We're preparing this space for you.</p>
+            <div class="module-status">This section is being prepared for a future WORLDWISE update.</div>
+        </section>
     </main>
-
-</section>      <!-- PASSWORD RESET SECTION -->
+</section>
+<!-- PASSWORD RESET SECTION -->
 <section id="passwordReset" style="display:none;">
 
     <h2>Create a New Password 🔐</h2>
